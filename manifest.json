@@ -1,0 +1,15 @@
+{
+  "name": "Yaaron Ki Mehfil",
+  "short_name": "Mehfil",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#12002b",
+  "theme_color": "#ff2d78",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
