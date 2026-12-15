@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Kanha Live - Apni Family, Apna Room</title>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanha Live</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#FFF6F0;color:#222;padding-bottom:90px}
-.top{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,#FF4D6D,#FF7A59);color:#fff;padding:14px;text-align:center;font-weight:800;font-size:19px}
-.top small{display:block;font-weight:400;font-size:12px;opacity:.9}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#FFF6F0;padding-bottom:90px}
+.top{position:sticky;top:0;background:linear-gradient(90deg,#FF4D6D,#FF7A59);color:#fff;padding:14px;text-align:center;font-weight:800;font-size:19px}
+.top small{display:block;font-weight:400;font-size:12px}
 .wrap{max-width:480px;margin:auto;padding:12px}
 .card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px #0001}
-h2{margin:4px 0 8px}h3{margin:4px 0 8px}.mut{color:#777;font-size:13px;line-height:1.5}
-input{width:100%;padding:13px;border:1.5px solid #eee;border-radius:14px;margin:7px 0;font-size:15px;outline:none}input:focus{border-color:#FF4D6D}
+.mut{color:#777;font-size:13px;line-height:1.5}
+input{width:100%;padding:13px;border:1.5px solid #eee;border-radius:14px;margin:7px 0;font-size:15px;outline:none}
 .btn{padding:14px;border-radius:15px;text-align:center;font-weight:800;margin:8px 0;cursor:pointer;color:#fff;background:#FF4D6D}
-.btn2{background:#111}.btnG{background:#DB4437}.btnF{background:#1877F2}.btnM{background:#00B894}
+.btn2{background:#111}
 .opt{padding:14px;border-radius:15px;font-weight:700;margin:7px 0;color:#fff;cursor:pointer;display:flex;justify-content:space-between}
-.opt.sel{outline:3px solid #111;transform:scale(1.01)}
+.opt.sel{outline:3px solid #111}
 .pill{display:inline-block;background:#FFF0F3;color:#FF4D6D;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
 .fam{background:#fff;border-radius:18px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 12px #0001}
 .join{background:#00B894;color:#fff;padding:10px 16px;border-radius:20px;font-weight:800;font-size:13px;cursor:pointer}
@@ -19,108 +19,43 @@ input{width:100%;padding:13px;border:1.5px solid #eee;border-radius:14px;margin:
 .seat{background:#fff;border-radius:16px;padding:10px 0;text-align:center;box-shadow:0 3px 10px #0001;cursor:pointer}
 .seat .c{width:50px;height:50px;background:#FFE3EA;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:22px}
 .seat.mine .c{background:#FF4D6D;color:#fff}
-.seat p{font-size:11px;margin:5px 0 0;word-break:break-word}
+.seat p{font-size:11px;margin:5px 0 0}
 .chat{background:#fff;border-radius:18px;padding:10px;min-height:120px}
 .chat p{margin:7px 0;font-size:14px}
 .act{display:flex;gap:8px}.act div{flex:1;padding:12px;text-align:center;border-radius:15px;font-weight:800;color:#fff;font-size:12px;cursor:pointer}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:none;padding:9px;gap:8px;box-shadow:0 -3px 15px #0002;max-width:480px;margin:auto}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:none;padding:9px;gap:8px;max-width:480px;margin:auto;box-shadow:0 -3px 15px #0002}
 .bar input{margin:0;border-radius:25px}.bar button{background:#111;color:#fff;border:0;padding:12px 16px;border-radius:25px;font-weight:800}
-.topBtn{background:#fff;color:#FF4D6D;border:0;padding:8px 12px;border-radius:20px;font-weight:800;margin-top:6px}
 </style></head><body>
 <div class="top">🏠 KANHA LIVE<small>Apni Family • Apna Room • Apne Log</small></div>
 <div class="wrap">
-
-<!-- LOGIN -->
-<div class="card" id="loginPage">
-<h2>👋 Namaste! ID Banao</h2>
-<p class="mut">Koi password nahi. Koi number public nahi hoga. Sirf tumhara Naam sabko dikhega.</p>
-<div class="opt btnM" id="o1" onclick="pick('Mobile','o1')">📱 Mobile se <span>›</span></div>
-<div class="opt btnG" id="o2" onclick="pick('Gmail','o2')">📧 Gmail se <span>›</span></div>
-<div class="opt btnF" id="o3" onclick="pick('Facebook','o3')">📘 Facebook se <span>›</span></div>
+<div class="card" id="loginPage"><h2>👋 Namaste! ID Banao</h2><p class="mut">Koi password nahi. Sirf Naam dikhega.</p>
+<div class="opt" style="background:#00B894" id="o1" onclick="pick('Mobile','o1')">📱 Mobile se <span>›</span></div>
+<div class="opt" style="background:#DB4437" id="o2" onclick="pick('Gmail','o2')">📧 Gmail se <span>›</span></div>
+<div class="opt" style="background:#1877F2" id="o3" onclick="pick('Facebook','o3')">📘 Facebook se <span>›</span></div>
 <p id="selTxt" class="pill">👆 Upar se koi 1 chuno</p>
 <input id="uName" placeholder="Apna Naam - jaise Aryan">
-<div class="btn" onclick="makeID()">✅ ID Banao - Andar Jao</div>
-<p class="mut" style="text-align:center">Asli Facebook / Gmail login ke liye alag se Google / Facebook Developer setup lagta hai. Isliye yahan hum naam se ID banate hai - 100% safe aur turant chalne wala.</p>
-</div>
+<div class="btn" onclick="makeID()">✅ ID Banao - Andar Jao</div></div>
 
-<!-- HOME -->
-<div id="homePage" style="display:none">
-<div class="card">
-<h3 id="welcome">Hi!</h3>
-<p class="mut" id="myIDInfo"></p>
-<input id="famNameInput" placeholder="Nayi Family ka naam - jaise Kanha Parivar">
-<div class="btn" onclick="createFamily()">+ Apni Family Banao</div>
-<button class="topBtn" onclick="logout()">Logout / Dusri ID</button>
-</div>
-<h3>🔥 Sabki Family - JOIN Karo</h3>
-<div id="famList"></div>
-<p class="mut" style="text-align:center">Family JOIN karo, Room me baitho, baat karo.</p>
-</div>
+<div id="homePage" style="display:none"><div class="card"><h3 id="welcome">Hi!</h3><p class="mut" id="myIDInfo"></p><input id="famNameInput" placeholder="Nayi Family ka naam"><div class="btn" onclick="createFamily()">+ Apni Family Banao</div><div class="btn btn2" onclick="logout()">Logout / Dusri ID</div></div><h3>🔥 Sabki Family</h3><div id="famList"></div></div>
 
-<!-- ROOM -->
-<div id="roomPage" style="display:none">
-<div class="card"><h3 id="curTitle">Room</h3><p class="mut" id="curInfo"></p><div class="btn btn2" onclick="backHome()">⬅ Wapas - Sabki Family</div></div>
-<div class="card"><h3>🪑 Seat - Baithne ke liye dabao</h3><div class="seats" id="seats"></div><p class="mut">Apni seat pe baitho, phir neeche chat me baat karo.</p></div>
-<div class="card"><h3>🎁 Gift & Share</h3><div class="act"><div style="background:#111" onclick="doShare()">📤 SHARE</div><div style="background:#FF4D6D" onclick="doGift()">🎁 GIFT</div><div style="background:#00B894" onclick="doMic()">🎤 MIC ON</div></div><p class="mut" id="giftTxt">Gift bhejo - Rose 🌹 10 • Crown 👑 1000</p></div>
-<div class="card"><h3>💬 Live Chat</h3><div class="chat" id="chat"></div></div>
-</div>
-
+<div id="roomPage" style="display:none"><div class="card"><h3 id="curTitle">Room</h3><p class="mut" id="curInfo"></p><div class="btn btn2" onclick="backHome()">⬅ Wapas</div></div>
+<div class="card"><h3>🪑 Seat - Ek Seat Pe Baitho</h3><div class="seats" id="seats"></div><p class="mut">Ek dabao. Dusri daboge to purani khaali ho jayegi.</p></div>
+<div class="card"><h3>🎁 Gift & Share</h3><div class="act"><div style="background:#111" onclick="doShare()">📤 SHARE</div><div style="background:#FF4D6D" onclick="doGift()">🎁 GIFT</div><div style="background:#00B894" onclick="doMic()">🎤 MIC ON</div></div><p class="mut" id="giftTxt">Gift - Rose 🌹 10 • Crown 👑 1000</p></div>
+<div class="card"><h3>💬 Live Chat</h3><div class="chat" id="chat"></div></div></div>
 </div>
 <div class="bar" id="chatBar"><input id="msg" placeholder="Kuch likho..."><button onclick="sendMsg()">Send</button></div>
-
 <script>
-let user = JSON.parse(localStorage.getItem('kanha_user')||'null');
-let type = user ? user.type : "";
-let mySeat = -1;
-let families = JSON.parse(localStorage.getItem('kanha_fam')||'null') || [
- {name:"Kanha Family",owner:"Aryan",members:128},{name:"Delhi Stars ⭐",owner:"Priya",members:96},
- {name:"Sharma Parivar",owner:"Rahul",members:74},{name:"Love Family ❤️",owner:"Sneha",members:52},
- {name:"UP Wale",owner:"Vikash",members:41}
-];
-let seats = Array(20).fill("");
-function saveFam(){ localStorage.setItem('kanha_fam',JSON.stringify(families)); }
-function pick(t,id){ type=t; ['o1','o2','o3'].forEach(x=>document.getElementById(x).classList.remove('sel')); document.getElementById(id).classList.add('sel'); document.getElementById('selTxt').innerText='✅ Chuna: '+t+' - Ab Naam likho'; }
-function makeID(){
- let n=document.getElementById('uName').value.trim();
- if(!type){ alert('Pehle upar se 1 chuno - Mobile / Gmail / Facebook'); return; }
- if(!n){ alert('Apna Naam likho'); return; }
- let id = n.replace(/\s+/g,'') + '_' + Math.floor(100+Math.random()*900);
- user={name:n,type:type,id:id};
- localStorage.setItem('kanha_user',JSON.stringify(user));
- showHome();
-}
-function showHome(){
- if(!user) return;
- document.getElementById('loginPage').style.display='none';
- document.getElementById('homePage').style.display='block';
- document.getElementById('roomPage').style.display='none';
- document.getElementById('chatBar').style.display='none';
- document.getElementById('welcome').innerText='Hi '+user.name+' 👋 - ID Ban Gayi!';
- document.getElementById('myIDInfo').innerText='Tumhari ID: '+user.id+'  •  Login: '+user.type+'  •  🔒 Private';
- showLists();
-}
-function logout(){ localStorage.removeItem('kanha_user'); location.reload(); }
-function showLists(){ document.getElementById('famList').innerHTML=families.map((f,i)=>'<div class="fam"><div><b>🏠 '+f.name+'</b><br><span class="mut">Owner: '+f.owner+' • '+f.members+' Members</span></div><div class="join" onclick="joinFamily('+i+')">JOIN</div></div>').join(''); }
-function createFamily(){ let n=document.getElementById('famNameInput').value.trim(); if(!n){alert('Family ka naam likho');return;} families.unshift({name:n,owner:user.name,members:1}); saveFam(); showLists(); alert('Badhai ho! 🎉 '+n+' ban gayi! Ab usme JOIN karo.'); }
+let user=JSON.parse(localStorage.getItem('kanha_user')||'null');
+let type=user?user.type:""; let mySeat=-1;
+let families=JSON.parse(localStorage.getItem('kanha_fam')||'null')||[{name:"Kanha Family",owner:"Aryan",members:128},{name:"Delhi Stars ⭐",owner:"Priya",members:96},{name:"Sharma Parivar",owner:"Rahul",members:74},{name:"Love Family ❤️",owner:"Sneha",members:52}];
+let seats=Array(20).fill("");
+function saveFam(){localStorage.setItem('kanha_fam',JSON.stringify(families));}
+function pick(t,id){type=t;['o1','o2','o3'].forEach(x=>document.getElementById(x).classList.remove('sel'));document.getElementById(id).classList.add('sel');document.getElementById('selTxt').innerText='✅ Chuna: '+t+' - Ab Naam likho';}
+function makeID(){let n=document.getElementById('uName').value.trim();if(!type){alert('Pehle 1 chuno - Mobile / Gmail / Facebook');return;}if(!n){alert('Naam likho');return;}let id=n.replace(/\s+/g,'')+'_'+Math.floor(100+Math.random()*900);user={name:n,type:type,id:id};localStorage.setItem('kanha_user',JSON.stringify(user));showHome();}
+function showHome(){if(!user)return;document.getElementById('loginPage').style.display='none';document.getElementById('homePage').style.display='block';document.getElementById('roomPage').style.display='none';document.getElementById('chatBar').style.display='none';document.getElementById('welcome').innerText='Hi '+user.name+' 👋 - ID Ban Gayi!';document.getElementById('myIDInfo').innerText='ID: '+user.id+' • Login: '+user.type;showLists();}
+function logout(){localStorage.removeItem('kanha_user');location.reload();}
+function showLists(){document.getElementById('famList').innerHTML=families.map((f,i)=>'<div class="fam"><div><b>🏠 '+f.name+'</b><br><span class="mut">Owner: '+f.owner+' • '+f.members+' Members</span></div><div class="join" onclick="joinFamily('+i+')">JOIN</div></div>').join('');}
+function createFamily(){let n=document.getElementById('famNameInput').value.trim();if(!n){alert('Family ka naam likho');return;}families.unshift({name:n,owner:user.name,members:1});saveFam();showLists();alert('Badhai ho! '+n+' ban gayi!');}
 let curFam=null;
-function joinFamily(i){ curFam=families[i]; curFam.members++; saveFam(); showLists(); openRoom(); }
-function openRoom(){
- document.getElementById('homePage').style.display='none';
- document.getElementById('roomPage').style.display='block';
- document.getElementById('chatBar').style.display='flex';
- document.getElementById('curTitle').innerText='🏠 '+curFam.name;
- document.getElementById('curInfo').innerText='Owner: '+curFam.owner+' • Tum: '+user.name+' • '+curFam.members+' Members';
- document.getElementById('chat').innerHTML='<p><b>System:</b> '+user.name+' '+curFam.name+' me aa gaya. Welcome! 🎉</p>';
- seats=Array(20).fill(''); mySeat=-1; showSeats();
-}
-function backHome(){ document.getElementById('roomPage').style.display='none'; document.getElementById('chatBar').style.display='none'; document.getElementById('homePage').style.display='block'; }
-function showSeats(){ document.getElementById('seats').innerHTML=seats.map((n,i)=>'<div class="seat '+(i===mySeat?'mine':'')+'" onclick="joinSeat('+i+')"><div class="c">'+(n?'👤':'+')+'</div><p>'+(i+1)+'. '+(n?n:'Khaali')+'</p></div>').join(''); }
-function joinSeat(i){ if(seats[i] && i!==mySeat){alert(seats[i]+' is seat pe hai');return;} if(mySeat>=0) seats[mySeat]=''; seats[i]=user.name; mySeat=i; showSeats(); document.getElementById('chat').innerHTML+='<p><b>'+user.name+'</b> Seat '+(i+1)+' pe baith gaya 🪑</p>'; }
-function sendMsg(){ let v=document.getElementById('msg').value.trim(); if(!v) return; document.getElementById('chat').innerHTML+='<p><b>'+user.name+':</b> '+v+'</p>'; document.getElementById('msg').value=''; }
-function doShare(){ let t='Kanha Live - Meri Family '+ (curFam?curFam.name:'') +' me aao! '+location.href; if(navigator.share){navigator.share({title:'Kanha Live',text:t,url:location.href})} else {prompt('Link copy karo:',location.href)} }
-function doGift(){ let g=prompt('Gift chuno: Rose / Crown / Car','Rose'); if(g){ document.getElementById('giftTxt').innerText='🎁 '+user.name+' ne '+g+' Gift bheja! Thank you!'; document.getElementById('chat').innerHTML+='<p>🎁 <b>'+user.name+'</b> ne '+g+' bheja!</p>'; } }
-function doMic(){ alert('Mic ON! Ab chat me baat karo. Video ke liye agle update me Jitsi jod denge.'); }
-document.getElementById('msg').addEventListener('keydown',e=>{ if(e.key==='Enter') sendMsg(); });
-if(user){ pick(user.type, user.type==='Mobile'?'o1':user.type==='Gmail'?'o2':'o3'); showHome(); }
-showLists();
-</script></body></html>
+function joinFamily(i){curFam=families[i];curFam.members++;saveFam();showLists();openRoom();}
+function openRoom(){document.getElementById('homePage').style.display='none';document.getElementById('roomPage').style.display='block';document.getElementById
