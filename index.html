@@ -1,36 +1,121 @@
 <!DOCTYPE html>
-<html lang="hi"><head><link rel="manifest" href="manifest.json"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yaaron Ki Mehfil - Seat Room</title>
-<style>body{margin:0;font-family:Arial;background:#12002b;color:#fff;text-align:center}header{background:#ff2d78;padding:12px;font-weight:900}.top{display:flex;justify-content:space-around;background:#1e004d;padding:10px}.card{background:#fff;color:#000;margin:10px;border-radius:14px;padding:12px}.seat{background:#2a0066;color:#fff;border:2px solid #ff2d78;border-radius:50%;width:70px;height:70px;margin:5px;font-size:13px;cursor:pointer}.seat.taken{background:#ff2d78}button{background:#ff2d78;color:#fff;border:0;padding:10px 14px;border-radius:20px;margin:4px;font-weight:700}input{padding:10px;border-radius:10px;border:1px solid #ccc;width:90%;margin:5px}.gift{display:inline-block;background:#ffe600;color:#000;padding:8px 10px;border-radius:12px;margin:4px;cursor:pointer}</style></head>
-<body>
-<header>🎤 YAARON KI MEHFIL - SEAT ROOM</header>
-<div class="top"><div>🪙 Coin: <b id="coin">3000</b></div><div>👑 <span id="vip">VIP 1</span></div><div>⭐ Level: <b id="lvl">1</b></div></div>
-<div class="card"><h3>🪑 Seats - Seat pe dabao</h3>
-<button class="seat" id="seat1" onclick="sit(1)">🪑<br>Seat 1<br>Khali</button>
-<button class="seat" id="seat2" onclick="sit(2)">🪑<br>Seat 2<br>Khali</button>
-<button class="seat" id="seat3" onclick="sit(3)">🪑<br>Seat 3<br>Khali</button>
-<button class="seat" id="seat4" onclick="sit(4)">🪑<br>Seat 4<br>Khali</button>
-<button class="seat" id="seat5" onclick="sit(5)">🪑<br>Seat 5<br>Khali</button>
-<button class="seat" id="seat6" onclick="sit(6)">🪑<br>Seat 6<br>Khali</button>
-<button class="seat" id="seat7" onclick="sit(7)">🪑<br>Seat 7<br>Khali</button>
-<button class="seat" id="seat8" onclick="sit(8)">🪑<br>Seat 8<br>Khali</button>
-<br><button onclick="mic()">🎤 Mic</button><button onclick="video()">📹 Video</button><button onclick="leave()">🚪 Seat Chhodo</button><p id="mystatus">Tum abhi seat pe nahi ho</p></div>
-<div class="card"><h3>💬 Room Chat - AI Guard On</h3><div id="chat" style="height:120px;overflow:auto;background:#f2f2f2;text-align:left;padding:8px;border-radius:10px"></div><input id="msg" placeholder="Hy likho..."><button onclick="send()">Bhejo</button></div>
-<div class="card"><h3>🎁 Gift</h3><div id="gifts"></div><p>Total Gifting: <b id="totalGift">0</b> Coin</p></div>
-<div class="card"><h3>👨‍👩‍👧 Family</h3><input id="famName" placeholder="Family ka naam"><button onclick="makeFamily()">Family Banao</button><p id="famOut">Abhi koi Family nahi hai</p><button onclick="doTask()">✅ Task: Family me Hy Msg</button></div>
-<div class="card"><h3>💰 Recharge - VIP Level</h3><button onclick="recharge(3000)">3000 Coin - VIP 1</button><button onclick="recharge(6000)">6000 Coin - VIP 2</button><button onclick="recharge(12000)">12000 Coin - VIP 3</button><button onclick="recharge(50000)">50000 Coin - VIP 5</button><p id="vipOut"></p></div>
-<div class="card"><h3>🏆 Room Event - Top Gifter</h3><p>1st: <span id="e1">-</span> | 2nd: <span id="e2">-</span> | 3rd: <span id="e3">-</span></p></div>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toki Style - Live Rooms</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff7f0;padding-bottom:70px}
+.top{position:sticky;top:0;background:#fff;padding:12px;z-index:10}
+.top b{font-size:22px}
+.tabs{display:flex;gap:18px;margin-top:10px;font-weight:bold}
+.tabs span{padding-bottom:4px}.tabs .on{color:#ff4d6d;border-bottom:3px solid #ff4d6d}
+.room{display:flex;gap:12px;background:#fff;margin:10px;padding:10px;border-radius:16px;box-shadow:0 2px 10px #0001;cursor:pointer}
+.room img{width:70px;height:70px;border-radius:14px;object-fit:cover}
+.room h3{font-size:16px}.room p{font-size:13px;color:#777;margin:3px 0}
+.tag{display:inline-block;background:#ffe0e8;color:#ff4d6d;font-size:11px;padding:2px 8px;border-radius:20px}
+.count{font-size:12px;color:#999}
+#roomView{display:none}
+.rhead{background:linear-gradient(180deg,#7a2a00,#c96a00);color:#fff;padding:12px;border-radius:0 0 20px 20px}
+.rhead .row{display:flex;justify-content:space-between;align-items:center}
+.rhead img{width:44px;height:44px;border-radius:50%;border:2px solid #ffd700}
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:14px}
+.seat{text-align:center;cursor:pointer}
+.seat .av{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;margin:auto;border:2px solid #ffd700;overflow:hidden}
+.seat .av img{width:100%;height:100%;object-fit:cover}
+.seat small{display:block;font-size:11px;margin-top:4px}.seat span{font-size:10px;color:#999}
+.chat{margin:10px;background:#fff;border-radius:14px;padding:10px;min-height:120px}
+.chat p{font-size:13px;margin:6px 0}.chat b{color:#ff4d6d}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:8px;border-top:1px solid #eee;gap:6px}
+.bar input{flex:1;border:1px solid #eee;border-radius:20px;padding:10px}
+.bar button{border:0;border-radius:20px;padding:10px 14px;font-weight:bold;cursor:pointer}
+.giftBtn{background:#ff4d6d;color:#fff}.pkBtn{background:#7b2fff;color:#fff}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;display:flex;justify-content:space-around;padding:12px 0;font-size:12px;z-index:20}
+.bottom div{cursor:pointer;text-align:center}.bottom .on{color:#ff4d6d}
+#giftBox{display:none;position:fixed;bottom:60px;left:0;right:0;background:#fff;border-radius:20px 20px 0 0;padding:14px;z-index:30;max-height:55vh;overflow:auto}
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.gifts div{border:1px solid #eee;border-radius:12px;padding:8px;cursor:pointer}.gifts div.on{border-color:#ff4d6d;background:#fff0f3}
+#msgView,#meView{display:none;padding:14px}
+.msg{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eee}.msg img{width:48px;height:48px;border-radius:50%}
+</style></head><body>
+
+<div class="top" id="homeTop"><b>Rooms</b><div class="tabs"><span class="on" onclick="tab(this)">Recommend</span><span onclick="tab(this)">Video</span><span onclick="tab(this)">New</span><span onclick="tab(this)">Me</span></div></div>
+
+<div id="listView"></div>
+
+<div id="roomView">
+<div class="rhead"><div class="row"><div style="display:flex;gap:10px;align-items:center"><img src="https://i.pravatar.cc/100?img=12"><div><b id="rName">Kanha</b><br><small id="rId">ID: 9552005 • Guardian on Mic</small></div></div><button onclick="back()" style="background:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:bold">✕ Back</button></div>
+<p style="margin-top:10px;font-size:13px">🏆 Daily TOP 50 &nbsp; | &nbsp; ❤️ Room Points 750K</p></div>
+<div class="seats" id="seats"></div>
+<div class="chat" id="chat"><p><b>Kashish ❤️:</b> Welcome Love Kush</p><p><b>Love Kush:</b> WELCOME /my AGENCY-55477</p></div>
+<div class="bar" style="bottom:52px"><input id="chatInput" placeholder="Say something..."><button class="giftBtn" onclick="showGift()">🎁 Gift</button><button class="pkBtn" onclick="alert('PK Started! 🔥')">⚡ PK</button><button onclick="sendChat()" style="background:#111;color:#fff">Send</button></div>
+</div>
+
+<div id="msgView"><h2>Messages</h2><div id="msgList"></div></div>
+<div id="meView"><center><img src="https://i.pravatar.cc/100?img=12" style="width:90px;height:90px;border-radius:50%"><h2>Love Kush</h2><p>ID: 28226820</p><p>342 Following &nbsp;|&nbsp; 167 Followers &nbsp;|&nbsp; 285 Likes</p><br><p>🪙 Coins: <b>605</b> &nbsp; <button style="background:#ff4d6d;color:#fff;border:0;padding:8px 14px;border-radius:20px">Recharge</button></p><br><p>👑 VIP / Aristocracy - Join</p></center></div>
+
+<div id="giftBox"><b>🎁 Send Gift</b> <span style="float:right" onclick="hideGift()">✕</span><br><small>Coins: 605</small><div class="gifts" id="giftList"></div><br><button onclick="sendGift()" style="width:100%;background:#ff4d6d;color:#fff;border:0;padding:12px;border-radius:20px;font-weight:bold">Send Gift</button></div>
+
+<div class="bottom"><div class="on" onclick="nav(this,'home')">🏠<br>Home</div><div onclick="nav(this,'home')">🌙<br>Moments</div><div onclick="nav(this,'home')">🎙️<br>Rooms</div><div onclick="nav(this,'msg')">💬<br>Messages</div><div onclick="nav(this,'me')">👤<br>Me</div></div>
+
 <script>
-let coin=3000,total=0,mySeat=-1;
-let gifts=[[10,'🌹 Phool'],[20,'❤️ Dil'],[100,'🧸 Teddy'],[500,'🚗 Car'],[5000,'👑 Crown'],[100000,'🏰 Bangla']];
-let gDiv=document.getElementById('gifts');gifts.forEach(g=>{let s=document.createElement('span');s.className='gift';s.innerText=g[1]+' - '+g[0]+' Coin';s.onclick=()=>sendGift(g[0],g[1]);gDiv.appendChild(s)});
-function sit(i){if(mySeat!=-1){alert('Pehle purani seat chhodo');return}mySeat=i;let b=document.getElementById('seat'+i);b.classList.add('taken');b.innerHTML='🧑<br>Tum<br>Seat '+i;document.getElementById('mystatus').innerText='Tum Seat '+i+' pe baithe ho';alert('Tum Seat '+i+' pe baith gaye!')}
-function leave(){if(mySeat==-1)return;let b=document.getElementById('seat'+mySeat);b.classList.remove('taken');b.innerHTML='🪑<br>Seat '+mySeat+'<br>Khali';mySeat=-1;document.getElementById('mystatus').innerText='Tum abhi seat pe nahi ho'}
-function mic(){alert(mySeat==-1?'Pehle seat pe baitho':'🎤 Mic On')}function video(){alert(mySeat==-1?'Pehle seat pe baitho':'📹 Video On')}
-let bad=['madarchod','behenchod','bhosdi','chutiya','gaandu','randi','lodu','kutta','harami'];
-function send(){let m=document.getElementById('msg').value.trim();if(!m)return;let low=m.toLowerCase();if(bad.some(w=>low.includes(w))){document.getElementById('chat').innerHTML+='<div>🤖 AI Guard: Gaali di, MUTE + 1 Ghante KICK!</div>';alert('AI ne Mute + Kick kiya');document.getElementById('msg').value='';return}document.getElementById('chat').innerHTML+='<div><b>Tum:</b> '+m+'</div>';document.getElementById('msg').value=''}
-function sendGift(c,name){if(coin<c){alert('Coin kam hai, Recharge karo');return}coin-=c;total+=c;document.getElementById('coin').innerText=coin;document.getElementById('totalGift').innerText=total;document.getElementById('chat').innerHTML+='<div>🎁 Tumne '+name+' bheja ('+c+' Coin)</div>';if(total>=1000)document.getElementById('e3').innerText='Tum';if(total>=3000)document.getElementById('e2').innerText='Tum';if(total>=5000)document.getElementById('e1').innerText='Tum 👑';alert(name+' bhej diya!')}
-function makeFamily(){let n=document.getElementById('famName').value||'Meri Family';document.getElementById('famOut').innerText='✅ Family ban gayi: '+n;alert('Family ban gayi: '+n)}
-function doTask(){coin+=200;document.getElementById('coin').innerText=coin;alert('✅ Task poora! +200 Coin mile')}
-function recharge(c){coin+=c;let vip=c>=50000?'VIP 5':c>=12000?'VIP 3':c>=6000?'VIP 2':'VIP 1';document.getElementById('vip').innerText=vip;document.getElementById('coin').innerText=coin;document.getElementById('vipOut').innerText='🎉 Ab tum '+vip+' ho!';alert('Recharge Done! Tum ab '+vip+' ho')}
-</script><iframe src="https://meet.jit.si/live-room-alianazeem" style="width:100%; height:600px; border:0;" allow="camera; microphone; fullscreen; display-capture"></iframe></body></html>
+let rooms=[
+{name:"Kanha • farmhouse",desc:"Guardian on Mic",tag:"Chat",users:7,img:"https://i.pravatar.cc/200?img=12"},
+{name:"Love guru ki duniya",desc:"Love guru apka welcome",tag:"Trending",users:41,img:"https://i.pravatar.cc/200?img=32"},
+{name:"HBD MONIKA DES...",desc:"WELCOME TO JACKPOT",tag:"Music",users:74,img:"https://i.pravatar.cc/200?img=47"},
+{name:"Jai Shree Ram",desc:"all room gifting",tag:"Chat",users:59,img:"https://i.pravatar.cc/200?img=5"},
+{name:"Family Room",desc:"Welcome ji Radhe Radhe",tag:"Families",users:35,img:"https://i.pravatar.cc/200?img=8"},
+{name:"only friends room",desc:"Join femi Radhe Krishna",tag:"Friendship",users:30,img:"https://i.pravatar.cc/200?img=15"},
+{name:"PREM MANDIR",desc:"Join new girls & earn",tag:"Music",users:27,img:"https://i.pravatar.cc/200?img=22"},
+{name:"I ❤️ MY INDIA",desc:"I ❤️ MY INDIA",tag:"Families",users:26,img:"https://i.pravatar.cc/200?img=60"},
+];
+let seatNames=["kushi❤️","Khushi","","ritk","","Adaa","","","","","", "","","Tanzeem","","","","Love Kush","","MEHA"];
+let gifts=[["💖","Sweet Heart",20],["🎁","Lucky Bag",200],["🏆","Glory Gala",100],["🌹","Rose",10],["👑","Crown",1000],["💎","Diamond",5000],["🚀","Rocket",500],["🍫","Chocolate",50]];
+let selGift=0;
+function renderRooms(){
+ document.getElementById('listView').innerHTML=rooms.map((r,i)=>`<div class="room" onclick="openRoom(${i})"><img src="${r.img}"><div><h3>${r.name}</h3><p>${r.desc}</p><span class="tag">${r.tag}</span> <span class="count">👥 ${r.users}</span></div></div>`).join('');
+}
+function renderSeats(){
+ let h="";
+ for(let i=1;i<=20;i++){
+  let n=seatNames[i-1]||"";
+  let av=n?`<img src="https://i.pravatar.cc/100?img=${i+10}">`:(i==17?`<img src="https://i.pravatar.cc/100?img=12">`:"+");
+  if(i==17) n="Love Kush";
+  h+=`<div class="seat" onclick="seatClick(${i},'${n}')"><div class="av">${av}</div><small>${i} ${n}</small><span>0</span></div>`;
+ }
+ document.getElementById('seats').innerHTML=h;
+}
+function openRoom(i){
+ document.getElementById('listView').style.display='none';
+ document.getElementById('homeTop').style.display='none';
+ document.getElementById('roomView').style.display='block';
+ document.getElementById('rName').innerText=rooms[i].name;
+ renderSeats();
+ window.scrollTo(0,0);
+}
+function back(){
+ document.getElementById('roomView').style.display='none';
+ document.getElementById('listView').style.display='block';
+ document.getElementById('homeTop').style.display='block';
+ document.getElementById('msgView').style.display='none';
+ document.getElementById('meView').style.display='none';
+}
+function seatClick(i,n){
+ if(!n){ if(confirm("Seat "+i+" pe baithna hai?")){ seatNames[i-1]="You"; renderSeats(); alert("Seat "+i+" pe baith gaye! 🎤 Mic ON"); } }
+ else alert(n+" is seat pe hai");
+}
+function tab(el){ document.querySelectorAll('.tabs span').forEach(s=>s.classList.remove('on')); el.classList.add('on'); }
+function nav(el,page){
+ document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on')); el.classList.add('on');
+ back();
+ if(page=='msg'){ document.getElementById('listView').style.display='none'; document.getElementById('homeTop').style.display='none'; document.getElementById('msgView').style.display='block';
+ document.getElementById('msgList').innerHTML=["Kashish","Moon","Sonpari","Apsara"].map(n=>`<div class="msg"><img src="https://i.pravatar.cc/100?img=32"><div><b>${n} ❤️</b><br><small>Master Perfumer</small></div></div>`).join(''); }
+ if(page=='me'){ document.getElementById('listView').style.display='none'; document.getElementById('homeTop').style.display='none'; document.getElementById('meView').style.display='block'; }
+}
+function showGift(){
+ document.getElementById('giftList').innerHTML=gifts.map((g,i)=>`<div onclick="selGift=${i};document.querySelectorAll('.gifts div').forEach(d=>d.classList.remove('on'));this.classList.add('on')">${g[0]}<br><small>${g[1]}</small><br><b>${g[2]}</b></div>`).join('');
+ document.getElementById('giftBox').style.display='block';
+}
+function hideGift(){ document.getElementById('giftBox').style.display='none'; }
+function sendGift(){ hideGift(); document.getElementById('chat').innerHTML+=`<p><b>You:</b> Gift to Kashish ❤️ ${gifts[selGift][0]} x1</p>`; alert(gifts[selGift][1]+" Gift bhej diya! 🎉"); }
+function sendChat(){ let v=document.getElementById('chatInput').value; if(!v) return; document.getElementById('chat').innerHTML+=`<p><b>You:</b> ${v}</p>`; document.getElementById('chatInput').value=''; }
+renderRooms(); renderSeats();
+</script></body></html>
