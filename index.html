@@ -1,25 +1,9 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yaaron Ki Mehfil</title>
-<style>body{background:#1a0b2e;color:white;font-family:sans-serif;padding:15px}
-h1{color:#ff4d8d}.room{background:#2d1650;padding:15px;border-radius:15px;margin:10px 0}
-button{background:#ff4d8d;color:white;border:0;padding:10px 20px;border-radius:20px}
-#room{display:none}#chat{height:200px;overflow:auto;background:#111;padding:10px}
-input{padding:10px;width:70%}</style></head>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yaaron Ki Mehfil - Seat Room</title>
+<style>body{margin:0;font-family:Arial;background:#12002b;color:#fff;text-align:center}header{background:#ff2d78;padding:12px;font-weight:900}.top{display:flex;justify-content:space-around;background:#1e004d;padding:10px}.card{background:#fff;color:#000;margin:10px;border-radius:14px;padding:12px}.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.seat{background:#2a0066;color:#fff;border:2px solid #ff2d78;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px;cursor:pointer}.seat.taken{background:#ff2d78}button{background:#ff2d78;color:#fff;border:0;padding:10px 14px;border-radius:20px;margin:4px;font-weight:700}input{padding:10px;border-radius:10px;border:1px solid #ccc;width:90%;margin:5px}.gift{display:inline-block;background:#ffe600;color:#000;padding:8px 10px;border-radius:12px;margin:4px;cursor:pointer}table{width:100%;font-size:14px}</style></head>
 <body>
-<h1>❤️ Yaaron Ki Mehfil</h1><p>Host: <b>Love Kush</b></p>
-<div id="home">
-<div class="room"><h3>Hindi Chat Room</h3><button onclick="openRoom('Hindi Chat Room')">Join</button></div>
-<div class="room"><h3>Music Lovers</h3><button onclick="openRoom('Music Lovers')">Join</button></div>
-<div class="room"><h3>Shayari Mehfil</h3><button onclick="openRoom('Shayari Mehfil')">Join</button></div>
-<div class="room"><h3>Gaming Zone</h3><button onclick="openRoom('Gaming Zone')">Join</button></div>
-</div>
-<div id="room"><h2 id="rname"></h2><div id="chat"></div><br>
-<input id="msg" placeholder="Likho..."><button onclick="send()">Bhejo</button><br><br>
-<button onclick="back()">Leave</button></div>
-<script>
-function openRoom(n){document.getElementById('home').style.display='none';document.getElementById('room').style.display='block';document.getElementById('rname').innerText=n;add('System','Welcome Love Kush! '+n+' me aa gaye');}
-function add(u,m){let d=document.getElementById('chat');d.innerHTML+='<p><b>'+u+':</b> '+m+'</p>';}
-function send(){let v=document.getElementById('msg').value;if(!v)return;add('Love Kush',v);document.getElementById('msg').value='';setTimeout(()=>add('Yaar','Wah Love Kush, sahi bola!'),1000);}
-function back(){document.getElementById('home').style.display='block';document.getElementById('room').style.display='none';}
-</script></body></html>
+<header>🎤 YAARON KI MEHFIL - SEAT ROOM</header>
+<div class="top"><div>🪙 Coin: <b id="coin">3000</b></div><div>👑 <span id="vip">VIP 1</span></div><div>⭐ Level: <b id="lvl">1</b></div></div>
+<div class="card"><h3>🪑 Seats - Seat pe dabao</h3><div class="seats" id="seats"></div><button onclick="mic()">🎤 Mic</button><button onclick="video()">📹 Video</button><button onclick="leave()">🚪 Seat Chhodo</button><p id="mystatus">Tum abhi seat pe nahi ho</p></div>
+<div class="card"><h3>💬 Room Chat - AI Guard On</h3><div id="chat" style="height:120px;overflow:auto;background:#f2f2f2;text-align:left;padding:8px;border-radius:10px"></div><input id="msg" placeholder="Hy likho..."><button onclick="send()">Bhejo</button><p style="font-size:12
