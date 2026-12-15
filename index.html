@@ -1,131 +1,68 @@
-<!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanha Live PRO - Social Live App</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0F0F14;color:#fff;padding-bottom:90px}
-a{color:#fff}
-.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#FF2E63,#FF7A59);padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:20px}.top span{font-size:12px;background:#0006;padding:5px 9px;border-radius:20px}
-.wrap{max-width:480px;margin:auto;padding:12px}
-.card{background:#1C1C26;border-radius:22px;padding:15px;margin-bottom:12px;box-shadow:0 8px 25px #0005;border:1px solid #2A2A35}
-.mut{color:#AAA;font-size:13px;line-height:1.5}.mut2{color:#888;font-size:12px}
-input,select{width:100%;padding:13px;border:1px solid #333;border-radius:14px;margin:7px 0;font-size:15px;background:#12121A;color:#fff;outline:none}
-.btn{padding:15px;border-radius:16px;text-align:center;font-weight:900;margin:8px 0;cursor:pointer;color:#fff;background:linear-gradient(90deg,#FF2E63,#FF7A59);font-size:16px}
-.btn2{background:#222;border:1px solid #444}.btnG{background:#00C853}.btnB{background:#1877F2}
-.opt{padding:14px;border-radius:16px;font-weight:800;margin:7px 0;color:#fff;cursor:pointer;display:flex;justify-content:space-between;border:2px solid transparent}.opt.sel{border-color:#fff}
-.pill{display:inline-block;background:#00C853;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800}
-.wallet{background:linear-gradient(135deg,#FF2E63,#7B1FA2);border-radius:20px;padding:14px;display:flex;justify-content:space-between}
-.wallet b{font-size:19px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs div{flex:1;padding:11px;text-align:center;border-radius:20px;background:#1C1C26;font-weight:800;font-size:13px;cursor:pointer}.tabs div.on{background:#FF2E63}
-.liveGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.liveCard{background:#1C1C26;border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid #2A2A35}
-.liveCard .img{height:110px;display:flex;align-items:center;justify-content:center;font-size:40px}
-.liveCard .in{padding:10px}.liveCard b{font-size:14px}.liveCard small{color:#AAA}
-.fam{background:#1C1C26;border-radius:18px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.join{background:#00C853;color:#fff;padding:9px 15px;border-radius:20px;font-weight:900;font-size:12px;cursor:pointer}
-.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.seat{background:#252532;border-radius:16px;padding:10px 3px;text-align:center;cursor:pointer;border:2px solid #333}
-.seat .c{width:52px;height:52px;background:#3A3A4A;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:23px}
-.seat.mine{border-color:#FF2E63;background:#3A1A26}.seat.mine .c{background:#FF2E63}.seat p{font-size:11px;margin:4px 0 0}
-.chat{background:#12121A;border-radius:16px;padding:10px;min-height:110px}.chat p{margin:7px 0;font-size:14px}
-.act{display:flex;gap:8px}.act div{flex:1;padding:12px;text-align:center;border-radius:15px;font-weight:900;color:#fff;font-size:12px;cursor:pointer}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#1A1A24;display:none;padding:9px;gap:8px;max-width:480px;margin:auto;box-shadow:0 -3px 15px #0008}.bar input{margin:0;border-radius:25px}.bar button{background:#FF2E63;color:#fff;border:0;padding:12px 14px;border-radius:25px;font-weight:800}
-.pkbar{display:flex;height:22px;border-radius:20px;overflow:hidden;margin:8px 0}.pkbar div{text-align:center;color:#fff;font-size:11px;font-weight:900;line-height:22px}
-.giftRow{display:flex;gap:6px;flex-wrap:wrap}.giftRow div{background:#2A1A26;padding:10px 11px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid #FF2E6355}
-.wpRow{display:flex;gap:8px;flex-wrap:wrap}.wp{width:52px;height:52px;border-radius:14px;cursor:pointer;border:3px solid #444}.wp.sel{outline:3px solid #FF2E63}
-.filterRow{display:flex;gap:8px;flex-wrap:wrap}.filterRow div{padding:10px 13px;border-radius:20px;background:#252532;font-weight:800;font-size:12px;cursor:pointer;border:2px solid transparent}.filterRow div.on{border-color:#FF2E63;background:#3A1A26}
-.gameGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gameCard{background:#252532;border-radius:18px;padding:14px;text-align:center;cursor:pointer}.gameCard b{font-size:15px}
-.setBox{display:none;background:#252532;border:2px dashed #FF2E63;border-radius:18px;padding:13px;margin-top:10px}
-.videoBox{display:none;background:#000;border-radius:18px;overflow:hidden;margin-top:10px}.videoBox iframe{width:100%;height:300px;border:0}
-.rech{display:flex;gap:8px;flex-wrap:wrap}.rech div{background:#252532;padding:11px;border-radius:16px;font-weight:800;font-size:13px;cursor:pointer;flex:1;text-align:center;border:1px solid #444}
-.payBox{display:none;background:#252532;border:2px solid #FF2E63;border-radius:18px;padding:14px;margin-top:10px}
-.bottom{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:#1A1A24;display:flex;padding:8px 4px;z-index:30;border-top:1px solid #333}
-.bottom div{flex:1;text-align:center;font-size:11px;cursor:pointer;padding:6px 0}.bottom div.on{color:#FF2E63;font-weight:900}
-.profileTop{display:flex;gap:12px;align-items:center}.avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#FF2E63,#FFB347);display:flex;align-items:center;justify-content:center;font-size:30px}
-.badge{background:gold;color:#111;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:900}
-.spin{width:120px;height:120px;border-radius:50%;background:conic-gradient(#FF2E63 0 60deg,#FFB347 60deg 120deg,#00C853 120deg 180deg,#1877F2 180deg 240deg,#7B1FA2 240deg 300deg,#FF2E63 300deg 360deg);margin:14px auto;display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;border:4px solid #fff}
-</style></head><body>
-<div class="top"><b>🔥 KANHA LIVE <span style="font-size:11px">PRO</span></b><span id="topCoin">🪙 0</span></div>
-<div class="wrap">
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanha Live PRO</title>
+<style>body{margin:0;font-family:Arial;background:#0F0F14;color:#fff;padding:12px;padding-bottom:80px}.top{background:linear-gradient(90deg,#FF2E63,#FF7A59);padding:13px;border-radius:0 0 18px 18px;text-align:center;font-weight:900;font-size:20px}.card{background:#1C1C26;border-radius:20px;padding:15px;margin:12px 0;border:1px solid #2A2A35}.mut{color:#AAA;font-size:13px}input,select{width:100%;padding:13px;border-radius:14px;border:1px solid #333;background:#12121A;color:#fff;margin:7px 0;font-size:16px;box-sizing:border-box}.btn{padding:15px;border-radius:16px;text-align:center;font-weight:900;background:linear-gradient(90deg,#FF2E63,#FF7A59);cursor:pointer;margin:8px 0}.btn2{background:#222;border:1px solid #444}.opt{padding:13px;border-radius:14px;font-weight:800;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.box{background:#252532;border-radius:18px;padding:14px;text-align:center;cursor:pointer}.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.seat{background:#252532;border-radius:14px;padding:10px 2px;text-align:center;cursor:pointer}.seat .c{width:48px;height:48px;background:#3A3A4A;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:22px}.filt{display:flex;gap:7px;flex-wrap:wrap}.filt div{background:#252532;padding:10px 13px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer}.filt div.on{background:#FF2E63}.pk{display:flex;height:22px;border-radius:20px;overflow:hidden}.pk div{color:#fff;font-size:11px;font-weight:900;line-height:22px;text-align:center}.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:#1A1A24;display:none;padding:8px}.nav div{flex:1;text-align:center;font-size:11px;cursor:pointer}.nav div.on{color:#FF2E63;font-weight:900}</style></head><body>
+<div class="top">🔥 KANHA LIVE <span style="font-size:12px">PRO</span></div>
 
-<!-- LOGIN -->
-<div id="loginPage" class="card">
-<div style="text-align:center;font-size:48px">🎥</div><h2 style="text-align:center;margin:4px 0">Kanha Live PRO</h2><p class="mut" style="text-align:center">Live • Filter • Game • PK • Earning - Sab kuch ek app me</p>
-<div class="opt sel" style="background:#00B894" id="o1" onclick="pick('Mobile','o1')">📱 Mobile se <span>✅</span></div>
-<div class="opt" style="background:#DB4437" id="o2" onclick="pick('Gmail','o2')">📧 Gmail se <span>›</span></div>
-<div class="opt" style="background:#1877F2" id="o3" onclick="pick('Facebook','o3')">📘 Facebook se <span>›</span></div>
-<p class="mut">Tum kya banoge?</p><select id="roleSel"><option value="Host">👧 Host - Live + Earning</option><option value="Viewer">👦 Viewer - Watch + Gift</option></select>
-<input id="uName" placeholder="Apna Naam - jaise Aryan">
-<div class="btn" onclick="makeID()">✅ ID Banao - Andar Jao</div>
-<p class="mut2" style="text-align:center">Mobile pehle se chuna hua hai. Sirf Naam likho.</p>
-<div class="btn btn2" onclick="clearAll()">🧹 Purani ID Saaf Karo</div>
-</div>
+<div id="loginPage" class="card"><div style="text-align:center;font-size:45px">🎥</div><h2 style="text-align:center;margin:5px">Kanha Live PRO</h2><p class="mut" style="text-align:center">Live • Filter • Game • PK • Earning</p>
+<div class="opt" style="background:#00B894">📱 Mobile se ✅ CHUNA HUA</div><div class="opt" style="background:#DB4437">📧 Gmail se</div><div class="opt" style="background:#1877F2">📘 Facebook se</div>
+<select id="roleSel"><option value="Host">👧 Host - Earning</option><option value="Viewer">👦 Viewer - Gift</option></select>
+<input id="uName" placeholder="Apna Naam likho - jaise Arya"><div class="btn" onclick="makeID()">✅ ID BANAO - DABAO</div><p id="err" style="color:#FF6B81;text-align:center"></p><div class="btn btn2" onclick="clearAll()">🧹 Purani ID Saaf Karo</div></div>
 
-<!-- HOME -->
 <div id="homePage" style="display:none">
-<div class="wallet"><div><span style="font-size:12px">🪙 Coin</span><br><b id="coinTxt">0</b><br><span style="font-size:12px">💎 Diamond</span><br><b id="diaTxt">0</b></div><div style="text-align:right"><span style="font-size:12px">💰 Value</span><br><b id="earnTxt">0 Rs</b><br><span id="roleTxt" style="font-size:12px"></span></div></div>
-<div class="tabs"><div class="on" onclick="showTab('live',this)">🔴 LIVE</div><div onclick="showTab('game',this)">🎮 GAME</div><div onclick="showTab('family',this)">🏠 FAMILY</div><div onclick="showTab('profile',this)">👤 PROFILE</div></div>
+<div class="card" style="background:linear-gradient(135deg,#FF2E63,#7B1FA2)"><b id="welcome">Hi!</b><br><span id="myID"></span><br><br>🪙 <b id="coinTxt">0</b> &nbsp; 💎 <b id="diaTxt">0</b> &nbsp; 💰 <b id="earnTxt">0 Rs</b></div>
 
-<div id="tab-live">
-<div class="card"><h3 style="margin:0">✨ Trending Filter - Video pe lagao</h3><p class="mut">Filter chuno, phir Video Room me jao.</p><div class="filterRow" id="filterRow"><div class="on" onclick="setFilter('Normal',this)">✨ Normal</div><div onclick="setFilter('Glow',this)">💡 Glow</div><div onclick="setFilter('Pink',this)">🌸 Pink</div><div onclick="setFilter('Golden',this)">👑 Golden</div><div onclick="setFilter('Cool',this)">❄️ Cool</div></div><p class="mut" id="filterTxt">Filter: Normal</p></div>
-<h3>🔴 Live Now - Kisi bhi Room me Jao</h3><div class="liveGrid" id="liveGrid"></div>
-<div class="card"><h3>💰 Recharge - PAID</h3><p class="mut">100 Rs = 3000 Coin • Bina paisa diye Coin NAHI milega.</p><div class="rech"><div onclick="openPay(100,3000)">₹100<br>3000 Coin</div><div onclick="openPay(500,16000)">₹500<br>16000 Coin</div><div onclick="openPay(1000,35000)">₹1000<br>35000 Coin</div></div><div class="payBox" id="payBox"><p id="payTxt"></p><p style="background:#111;padding:10px;border-radius:12px;text-align:center"><b>UPI: kanhalive@upi</b></p><input id="utrInput" placeholder="UTR No. likho"><div class="btn btnG" onclick="confirmPay()">✅ PAY HO GAYA</div></div></div>
-<div class="card"><h3>💎 Diamond Becho - 15000 = 100 Rs</h3><p class="mut" id="sellTxt"></p><div class="btn btnG" onclick="sellDiamond()">💎 Becho</div></div>
+<div class="card"><h3 style="margin:0">✨ Trending Filter</h3><p class="mut">Filter chuno - Video / Voice pe lagega</p><div class="filt" id="filtRow"><div class="on" onclick="setF('Normal',this)">✨ Normal</div><div onclick="setF('Glow',this)">💡 Glow</div><div onclick="setF('Pink',this)">🌸 Pink</div><div onclick="setF('Golden',this)">👑 Golden</div><div onclick="setF('Cool',this)">❄️ Cool</div></div><p class="mut" id="filtTxt">Filter: Normal</p></div>
+
+<div class="card"><h3 style="margin:0">🔴 Live Room - Andar Jao</h3><p class="mut">Kisi bhi Room pe dabao</p><div class="grid" id="liveGrid"></div></div>
+
+<div class="card"><h3>🎮 Gaming Zone</h3><div class="grid"><div class="box" onclick="spin()">🎡<br><b>Spin</b><br><small>Coin Jeeto</small></div><div class="box" onclick="dice()">🎲<br><b>Dice</b><br><small>6 = 500 Coin</small></div><div class="box" onclick="quiz()">❓<br><b>Quiz</b><br><small>Sahi = 200 Coin</small></div><div class="box" onclick="daily()">🎁<br><b>Daily</b><br><small>500 Coin FREE</small></div></div><p class="mut" id="gameTxt" style="text-align:center">Koi game dabao!</p></div>
+
+<div class="card"><h3>💰 Recharge - PAID</h3><p class="mut">Bina paisa diye Coin NAHI milega</p><div class="grid"><div class="box" onclick="pay(100,3000)">₹100<br>3000 Coin</div><div class="box" onclick="pay(500,16000)">₹500<br>16000 Coin</div></div><div id="payBox" style="display:none;background:#252532;padding:12px;border-radius:14px;margin-top:8px"><p id="payTxt"></p><p style="background:#111;padding:10px;border-radius:10px;text-align:center"><b>UPI: kanhalive@upi</b></p><input id="utr" placeholder="UTR likho"><div class="btn" onclick="confirmPay()">✅ PAY HO GAYA</div></div></div>
+
+<div class="card"><h3>💎 Diamond Becho</h3><p class="mut">15000 Diamond = 100 Rs</p><div class="btn" onclick="sell()">💎 Becho</div></div>
+
+<div class="card"><h3>🏠 Family</h3><input id="famIn" placeholder="Nayi Family ka naam"><div class="btn" onclick="makeFam()">+ Family Banao</div><div id="famList"></div></div>
 </div>
 
-<div id="tab-game" style="display:none">
-<div class="card"><h3>🎮 Gaming Zone - Khelo, Coin Jeeto</h3><div class="gameGrid">
-<div class="gameCard" onclick="playSpin()">🎡<br><b>Lucky Spin</b><br><small>Free Spin - Coin Jeeto</small></div>
-<div class="gameCard" onclick="playDice()">🎲<br><b>Dice Game</b><br><small>6 aaya to 500 Coin</small></div>
-<div class="gameCard" onclick="playQuiz()">❓<br><b>Quiz</b><br><small>Sahi jawab = 200 Coin</small></div>
-<div class="gameCard" onclick="playLucky()">🎰<br><b>Lucky Number</b><br><small>Number guess karo</small></div>
-</div><p class="mut" id="gameTxt" style="text-align:center">Koi game dabao!</p><div class="spin" onclick="playSpin()">🎡</div><p class="mut" style="text-align:center">Spin dabao - Coin jeeto!</p></div>
-<div class="card"><h3>🎁 Daily Bonus</h3><p class="mut">Roz aao, roz Coin lo.</p><div class="btn" onclick="dailyBonus()">🎁 Daily 500 Coin Lo - FREE</div></div>
-</div>
-
-<div id="tab-family" style="display:none">
-<div class="card"><h3 id="welcome">Hi!</h3><p class="mut" id="myIDInfo"></p><input id="famNameInput" placeholder="Nayi Family ka naam"><div class="btn" onclick="createFamily()">+ Apni Family Banao</div></div>
-<h3>🏠 Sabki Family</h3><div id="famList"></div>
-</div>
-
-<div id="tab-profile" style="display:none">
-<div class="card"><div class="profileTop"><div class="avatar" id="avatarTxt">👤</div><div><b id="profileName" style="font-size:19px">User</b><br><span class="badge">⭐ LV 5 • VIP</span> <span class="badge" style="background:#FF2E63;color:#fff">PRO</span><br><span class="mut" id="profileID"></span></div></div><p class="mut" id="profileStats"></p><div class="btn btn2" onclick="logout()">Logout</div></div>
-<div class="card"><h3>⚙️ Setting</h3><p class="mut">• Notification ON<br>• Language: Hindi<br>• Quality: HD<br>• App Version: PRO 2.0</p></div>
-</div>
-</div>
-
-<!-- ROOM -->
 <div id="roomPage" style="display:none">
-<div class="card"><h3 id="curTitle">Room</h3><p class="mut" id="curInfo"></p><p class="mut" id="curFilter">Filter: Normal</p><div class="act"><div style="background:#111" onclick="backHome()">⬅ Wapas</div><div style="background:#FF8A00" onclick="toggleSetting()">⚙️ SETTING</div><div style="background:#1877F2" onclick="openIB()">💬 IB - PAID</div></div>
-<div class="setBox" id="setBox"><h3>⚙️ Room Setting</h3><p class="mut">🪑 Seat: <b id="seatCountTxt">12</b></p><input type="range" min="4" max="20" step="4" value="12" id="seatRange" oninput="changeSeatCount(this.value)"><p class="mut">🖼️ Wallpaper:</p><div class="wpRow"><div class="wp sel" style="background:linear-gradient(135deg,#FF2E63,#FF7A59)" onclick="setWP(0,this)"></div><div class="wp" style="background:linear-gradient(135deg,#00C853,#A8E6CF)" onclick="setWP(1,this)"></div><div class="wp" style="background:linear-gradient(135deg,#FF9A9E,#FECFEF)" onclick="setWP(2,this)"></div><div class="wp" style="background:linear-gradient(135deg,#667EEA,#764BA2)" onclick="setWP(3,this)"></div><div class="wp" style="background:linear-gradient(135deg,#111,#444)" onclick="setWP(4,this)"></div></div><p class="mut">🎥 Room Type:</p><select id="roomType" onchange="changeRoomType()"><option value="voice">🎤 Voice Room</option><option value="video">🎥 Video Room + Filter</option></select><input id="roomNameEdit" placeholder="Room ka naam badlo"><div class="btn" onclick="saveRoomSetting()">✅ Save</div></div></div>
-<div class="card" id="ibCard" style="display:none"><h3>💬 IB Chat - PAID</h3><p class="mut" id="ibInfo"></p><p class="mut">Follow nahi hai to 10 Coin katega. Follow hai to Free.</p><div id="followArea"></div><input id="ibMsg" placeholder="IB me likho..."><div class="btn" onclick="sendIB()">💬 IB Bhejo</div><div class="chat" id="ibChat"></div></div>
-<div class="card"><h3>🎤 Voice + Filter</h3><p class="mut" id="voiceTxt">Mic OFF • Filter: <span id="voiceFilter">Normal</span></p><div class="act"><div style="background:#00C853" onclick="voiceOn()">🎤 ON</div><div style="background:#FF2E63" onclick="voiceMute()">🔇 MUTE</div><div style="background:#111" onclick="voiceUnmute()">🔊 UNMUTE</div></div><div class="filterRow" style="margin-top:10px"><div class="on" onclick="setFilter('Normal',this)">Normal</div><div onclick="setFilter('Glow',this)">Glow</div><div onclick="setFilter('Pink',this)">Pink</div><div onclick="setFilter('Golden',this)">Golden</div></div></div>
-<div class="card" id="videoCard" style="display:none"><h3>🎥 Video Room - <span id="videoFilterTxt">Normal Filter</span></h3><div class="videoBox" style="display:block"><iframe id="jitsi" allow="camera;microphone" src=""></iframe></div><div class="btn btn2" onclick="stopVideo()">❌ Video Band</div></div>
-<div class="card"><h3>🪑 Seat - <span id="seatHead">12 Seat</span></h3><div class="seats" id="seats"></div></div>
-<div class="card"><h3>⚔️ PK Battle - Entertainment</h3><p class="mut"><b id="pkLeft">Meri Team</b> VS Dusri Team</p><div class="pkbar"><div id="pkA" style="background:#FF2E63;width:50%">50</div><div id="pkB" style="background:#1877F2;width:50%">50</div></div><p class="mut" id="pkTxt">PK shuru! Gift bhejo, team jitao!</p><div class="btn" onclick="startPK()">⚔️ PK START</div></div>
-<div class="card"><h3>🎁 Gifting - PAID</h3><p class="mut">Coin katega, Host ko Diamond milega.</p><div class="giftRow"><div onclick="sendGift('🌹 Rose',10,10)">🌹 Rose 10</div><div onclick="sendGift('👑 Crown',1000,1000)">👑 Crown 1000</div><div onclick="sendGift('🚗 Car',5000,5000)">🚗 Car 5000</div><div onclick="sendGift('💎 Diamond',10000,10000)">💎 Diamond 10000</div><div onclick="sendGift('🦁 Lion',20000,20000)">🦁 Lion 20000</div></div><p class="mut" id="giftTxt">Total Gift: 0</p></div>
-<div class="card"><h3>💬 Live Chat - Entertainment</h3><div class="chat" id="chat"></div></div>
+<div class="card"><h3 id="roomTitle">Room</h3><p class="mut" id="roomInfo"></p><div class="btn btn2" onclick="backHome()">⬅ Wapas</div></div>
+<div class="card"><h3>🎤 Voice</h3><p class="mut" id="voiceTxt">Mic OFF • Filter: Normal</p><div class="grid"><div class="box" onclick="voiceOn()">🎤 ON</div><div class="box" onclick="voiceMute()">🔇 Mute</div></div></div>
+<div class="card"><h3>🪑 Seat</h3><div class="seats" id="seats"></div></div>
+<div class="card"><h3>⚔️ PK Battle</h3><div class="pk"><div id="pkA" style="background:#FF2E63;width:50%">50</div><div id="pkB" style="background:#1877F2;width:50%">50</div></div><p class="mut" id="pkTxt">Gift bhejo, team jitao!</p><div class="btn" onclick="startPK()">⚔️ PK START</div></div>
+<div class="card"><h3>🎁 Gift - PAID</h3><div class="grid"><div class="box" onclick="gift('🌹 Rose',10,10)">🌹 Rose 10</div><div class="box" onclick="gift('👑 Crown',1000,1000)">👑 Crown 1000</div><div class="box" onclick="gift('🚗 Car',5000,5000)">🚗 Car 5000</div><div class="box" onclick="gift('🦁 Lion',20000,20000)">🦁 Lion 20000</div></div><p class="mut" id="giftTxt">Total Gift: 0</p></div>
+<div class="card"><h3>💬 Chat</h3><div id="chat" style="background:#12121A;border-radius:14px;padding:10px;min-height:80px"></div><input id="msg" placeholder="Kuch likho..."><div class="btn" onclick="sendMsg()">Send</div></div>
 </div>
 
-</div>
-<div class="bar" id="chatBar"><input id="msg" placeholder="Kuch likho..."><button onclick="sendMsg()">Send</button></div>
-<div class="bottom" id="bottomNav" style="display:none"><div class="on" onclick="goHome(this)">🏠<br>Home</div><div onclick="goGame(this)">🎮<br>Game</div><div onclick="goFamily(this)">🏠<br>Family</div><div onclick="goProfile(this)">👤<br>Profile</div></div>
+<div class="nav" id="nav"><div class="on" onclick="backHome()">🏠<br>Home</div><div onclick="backHome()">🎮<br>Game</div><div onclick="backHome()">🏠<br>Family</div><div onclick="clearAll()">👤<br>Logout</div></div>
 
 <script>
-let user=null; try{user=JSON.parse(localStorage.getItem('kanha_user')||'null');}catch(e){user=null;}
-let type="Mobile"; let mySeat=-1; let micStream=null; let isMuted=false; let totalGift=0; let pkA=50; let pkB=50; let seatCount=12; let curFilter="Normal"; let isFollowing=false; let hostName="Host"; let pendingPay=null;
-let families=[{name:"Kanha Family 👑",owner:"Aryan",members:128,img:"🏠",live:1250},{name:"Delhi Stars ⭐",owner:"Priya",members:96,img:"⭐",live:980},{name:"Sharma Parivar",owner:"Rahul",members:74,img:"❤️",live:760},{name:"Love Family ❤️",owner:"Sneha",members:52,img:"💖",live:640},{name:"UP Wale 🔥",owner:"Vikash",members:41,img:"🔥",live:520},{name:"Punjabi Tadka",owner:"Simran",members:88,img:"🎉",live:890}];
-let seats=Array(20).fill(null);
-function pick(t,id){type=t;['o1','o2','o3'].forEach(x=>document.getElementById(x).classList.remove('sel'));document.getElementById(id).classList.add('sel');}
-function makeID(){let n=document.getElementById('uName').value.trim();if(!n){alert('Naam likho');return;}let role=document.getElementById('roleSel').value;user={name:n,type:type,id:n.replace(/\s+/g,'')+'_'+Math.floor(100+Math.random()*900),role:role,coins:500,diamond:0};try{localStorage.setItem('kanha_user',JSON.stringify(user));}catch(e){}showHome();alert('✅ ID Ban Gayi! Welcome Bonus 500 Coin mil gaya!');}
-function clearAll(){localStorage.removeItem('kanha_user');user=null;location.reload();}
-function logout(){clearAll();}
-function saveUser(){try{localStorage.setItem('kanha_user',JSON.stringify(user));}catch(e){}updateWallet();}
-function updateWallet(){if(!user) return;let rs=Math.floor((user.diamond||0)/15000*100);document.getElementById('coinTxt').innerText=user.coins||0;document.getElementById('diaTxt').innerText=user.diamond||0;document.getElementById('earnTxt').innerText=rs+' Rs';document.getElementById('topCoin').innerText='🪙 '+(user.coins||0);document.getElementById('sellTxt').innerText='Tumhare paas '+(user.diamond||0)+' Diamond = '+rs+' Rs';document.getElementById('profileName').innerText=user.name;document.getElementById('profileID').innerText='ID: '+user.id+' • '+user.role;document.getElementById('avatarTxt').innerText=user.name.charAt(0).toUpperCase();document.getElementById('profileStats').innerText='Coin: '+(user.coins||0)+' • Diamond: '+(user.diamond||0)+' • Rs: '+rs+' • Level: 5 • Fans: 120';}
-function showHome(){if(!user) return;document.getElementById('loginPage').style.display='none';document.getElementById('homePage').style.display='block';document.getElementById('roomPage').style.display='none';document.getElementById('chatBar').style.display='none';document.getElementById('bottomNav').style.display='flex';document.getElementById('welcome').innerText='Hi '+user.name+' 👋';document.getElementById('myIDInfo').innerText='ID: '+user.id+' • '+user.role;updateWallet();showLive();showLists();}
-function showTab(tab,el){document.querySelectorAll('.tabs div').forEach(d=>d.classList.remove('on'));el.classList.add('on');['live','game','family','profile'].forEach(t=>document.getElementById('tab-'+t).style.display=t===tab?'block':'none');}
-function goHome(el){backHome();document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));el.classList.add('on');}
-function goGame(el){if(!user) return;backHome();document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));el.classList.add('on');document.querySelectorAll('.tabs div').forEach(d=>d.classList.remove('on'));document.querySelectorAll('.tabs div')[1].classList.add('on');showTab('game',document.querySelectorAll('.tabs div')[1]);}
-function goFamily(el){if(!user) return;backHome();document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));el.classList.add('on');document.querySelectorAll('.tabs div')[2].classList.add('on');showTab('family',document.querySelectorAll('.tabs div')[2]);}
-function goProfile(el){if(!user) return;backHome();document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));el.classList.add('on');document.querySelectorAll('.tabs div')[3].classList.add('on');showTab('profile',document.querySelectorAll('.tabs div')[3]);}
-function showLive(){document.getElementById('liveGrid').innerHTML=families.map((f,i)=>'<div class="liveCard" onclick="joinFamily('+i+')"><div class="img" style="background:linear-gradient(135deg,#FF2E63,#7B1FA2)">'+f.img+'</div><div class="in"><b>'+f.name+'</b><br><small>👑 '+f.owner+' • 👀 '+f.live+' watching • 🔴 LIVE</small><br><span style="background:#FF2E63;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:800">JOIN LIVE</span></div></div>').join('');}
-function showLists(){document.getElementById('famList').innerHTML=families.map((f,i)=>'<div class="fam"><div><b>'+f.name+'</b><br><span class="mut">
+var user=null; try{user=JSON.parse(localStorage.getItem('kanha_user')||'null')}catch(e){user=null}
+var curF='Kanha Family', curFilter='Normal', mySeat=-1, totalGift=0, pkA=50, pending=null, mic=null;
+var families=[{n:'Kanha Family 👑',o:'Aryan',m:128,l:1250},{n:'Delhi Stars ⭐',o:'Priya',m:96,l:980},{n:'Love Family ❤️',o:'Sneha',m:52,l:640},{n:'UP Wale 🔥',o:'Vikash',m:41,l:520}];
+var seats=new Array(12).fill(null);
+function save(){try{localStorage.setItem('kanha_user',JSON.stringify(user))}catch(e){}}
+function makeID(){var n=document.getElementById('uName').value.trim(); if(!n){document.getElementById('err').innerText='❌ Pehle Naam likho!'; alert('Naam likho pehle'); return;} var r=document.getElementById('roleSel').value; user={name:n,id:n.replace(/\s/g,'')+'_'+Math.floor(100+Math.random()*900),role:r,coins:500,diamond:0}; save(); showHome(); alert('✅ ID BAN GAYI! Welcome Bonus 500 Coin mil gaya!');}
+function clearAll(){localStorage.removeItem('kanha_user'); location.reload();}
+function upd(){if(!user)return; var rs=Math.floor((user.diamond||0)/15000*100); document.getElementById('coinTxt').innerText=user.coins; document.getElementById('diaTxt').innerText=user.diamond; document.getElementById('earnTxt').innerText=rs+' Rs'; document.getElementById('welcome').innerText='Hi '+user.name+' 👋'; document.getElementById('myID').innerText='ID: '+user.id+' • '+user.role;}
+function showHome(){if(!user)return; document.getElementById('loginPage').style.display='none'; document.getElementById('homePage').style.display='block'; document.getElementById('roomPage').style.display='none'; document.getElementById('nav').style.display='flex'; upd(); showLive(); showFam();}
+function showLive(){document.getElementById('liveGrid').innerHTML=families.map(function(f,i){return '<div class="box" onclick="openRoom('+i+')">🏠<br><b>'+f.n+'</b><br><small>👑 '+f.o+' • 👀 '+f.l+' LIVE</small><br><span style="background:#FF2E63;padding:4px 10px;border-radius:12px;font-size:11px">JOIN LIVE</span></div>'}).join('')}
+function showFam(){document.getElementById('famList').innerHTML=families.map(function(f,i){return '<div style="display:flex;justify-content:space-between;background:#252532;padding:11px;border-radius:14px;margin:6px 0"><b>'+f.n+'</b><span onclick="openRoom('+i+')" style="background:#00C853;padding:6px 12px;border-radius:15px;font-size:12px;font-weight:800;cursor:pointer">JOIN</span></div>'}).join('')}
+function makeFam(){var n=document.getElementById('famIn').value.trim(); if(!n){alert('Family naam likho');return;} families.unshift({n:n,o:user.name,m:1,l:10}); showLive(); showFam(); alert('Badhai ho! '+n+' ban gayi! Tum Leader ho!');}
+function setF(f,el){curFilter=f; document.querySelectorAll('.filt div').forEach(function(d){d.classList.remove('on')}); if(el)el.classList.add('on'); document.getElementById('filtTxt').innerText='Filter: '+f+' ✅'; document.getElementById('voiceTxt').innerText='Mic • Filter: '+f;}
+function openRoom(i){curF=families[i].n; document.getElementById('homePage').style.display='none'; document.getElementById('roomPage').style.display='block'; document.getElementById('nav').style.display='none'; document.getElementById('roomTitle').innerText='🏠 '+curF; document.getElementById('roomInfo').innerText='Host: '+families[i].o+' • Tum: '+user.name+' • Filter: '+curFilter; document.getElementById('chat').innerHTML='<p><b>System:</b> '+user.name+' aa gaya 🎉</p>'; seats=new Array(12).fill(null); mySeat=-1; showSeats();}
+function backHome(){document.getElementById('roomPage').style.display='none'; document.getElementById('homePage').style.display='block'; document.getElementById('nav').style.display='flex';}
+function showSeats(){document.getElementById('seats').innerHTML=seats.map(function(s,i){if(!s)return '<div class="seat" onclick="joinSeat('+i+')"><div class="c">+</div><p>'+(i+1)+'. Khaali</p></div>'; return '<div class="seat" style="border:2px solid #FF2E63"><div class="c">👤</div><p>'+(i+1)+'. '+s+'</p></div>'}).join('')}
+function joinSeat(i){if(seats[i]){alert('Ye seat bhari hai');return;} if(mySeat>=0)seats[mySeat]=null; seats[i]=user.name; mySeat=i; showSeats(); document.getElementById('chat').innerHTML+='<p><b>'+user.name+'</b> Seat '+(i+1)+' pe baith gaya 🪑</p>';}
+function spin(){var w=Math.floor(Math.random()*500)+100; user.coins+=w; save(); upd(); document.getElementById('gameTxt').innerText='🎉 Spin: '+w+' Coin jeete!'; alert('🎉 '+w+' Coin mil gaya!');}
+function dice(){var d=Math.floor(Math.random()*6)+1; if(d===6){user.coins+=500; save(); upd(); alert('🎲 6 aaya! 500 Coin!');}else{alert('Dice: '+d+' aaya. 6 aayega to 500 Coin!');}}
+function quiz(){var a=prompt('Quiz: India ki Capital kya hai?'); if(a && a.toLowerCase().indexOf('delhi')>=0){user.coins+=200; save(); upd(); alert('✅ Sahi! 200 Coin!');}else{alert('❌ Galat! Sahi Delhi hai.');}}
+function daily(){user.coins+=500; save(); upd(); alert('🎁 Daily 500 Coin mil gaya!');}
+function pay(rs,c){pending={rs:rs,c:c}; document.getElementById('payBox').style.display='block'; document.getElementById('payTxt').innerText='₹'+rs+' = '+c+' Coin. UPI pe bhejo, UTR likho.';}
+function confirmPay(){var u=document.getElementById('utr').value.trim(); if(!pending){alert('Pehle Recharge chuno');return;} if(!u||u.length<6){alert('UTR likho');return;} user.coins+=pending.c; save(); upd(); alert('✅ Payment Ho Gaya! '+pending.c+' Coin mil gaya.'); document.getElementById('payBox').style.display='none';}
+function gift(n,c,d){if(user.coins<c){alert('❌ Coin kam hai! Recharge karo.');return;} user.coins-=c; user.diamond+=d; totalGift+=c; pkA=Math.min(95,pkA+c/200); document.getElementById('pkA').style.width=pkA+'%'; document.getElementById('pkA').innerText=Math.round(pkA); document.getElementById('pkB').style.width=(100-pkA)+'%'; document.getElementById('pkB').innerText=Math.round(100-pkA); document.getElementById('giftTxt').innerText='Total Gift: '+totalGift; save(); upd(); alert('🎁 '+n+' bhej diya!');}
+function sell(){if(user.role!=='Host'){alert('Sirf Host bech sakti hai');return;} if(user.diamond<15000){alert('15000 Diamond chahiye. Tumhare paas '+user.diamond+' hai.');return;} var b=Math.floor(user.diamond/15000); user.diamond-=b*15000; save(); upd(); alert('✅ Sell Ho Gaya! ₹'+(b*100));}
+function startPK(){pkA=50; document.getElementById('pkA').style.width='50%'; document.getElementById('pkB').style.width='50%'; document.getElementById('pkTxt').innerText='⚔️ PK Start! Gift bhejo!';}
+function sendMsg(){var v=document.getElementById('msg').value.trim(); if(!v)return; document.getElementById('chat').innerHTML+='<p><b>'+user.name+':</b> '+v+'</p>'; document.getElementById('msg').value='';}
+async function voiceOn(){try{mic=await navigator.mediaDevices.getUserMedia({audio:true}); document.getElementById('voiceTxt').innerText='🎤 Voice ON • Filter: '+curFilter; alert('Voice ON!');}catch(e){alert('Mic Allow karo');}}
+function voiceMute(){if(mic)mic.getAudioTracks().forEach(function(t){t.enabled=false}); document.getElementById('voiceTxt').innerText='🔇 Muted';}
+if(user){showHome();}
+</script></body></html>
