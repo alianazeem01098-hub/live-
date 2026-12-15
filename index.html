@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yaaron Ki Mehfil</title>
+<style>body{background:#1a0b2e;color:white;font-family:sans-serif;padding:15px}
+h1{color:#ff4d8d}.room{background:#2d1650;padding:15px;border-radius:15px;margin:10px 0}
+button{background:#ff4d8d;color:white;border:0;padding:10px 20px;border-radius:20px}
+#room{display:none}#chat{height:200px;overflow:auto;background:#111;padding:10px}
+input{padding:10px;width:70%}</style></head>
+<body>
+<h1>❤️ Yaaron Ki Mehfil</h1><p>Host: <b>Love Kush</b></p>
+<div id="home">
+<div class="room"><h3>Hindi Chat Room</h3><button onclick="openRoom('Hindi Chat Room')">Join</button></div>
+<div class="room"><h3>Music Lovers</h3><button onclick="openRoom('Music Lovers')">Join</button></div>
+<div class="room"><h3>Shayari Mehfil</h3><button onclick="openRoom('Shayari Mehfil')">Join</button></div>
+<div class="room"><h3>Gaming Zone</h3><button onclick="openRoom('Gaming Zone')">Join</button></div>
+</div>
+<div id="room"><h2 id="rname"></h2><div id="chat"></div><br>
+<input id="msg" placeholder="Likho..."><button onclick="send()">Bhejo</button><br><br>
+<button onclick="back()">Leave</button></div>
+<script>
+function openRoom(n){document.getElementById('home').style.display='none';document.getElementById('room').style.display='block';document.getElementById('rname').innerText=n;add('System','Welcome Love Kush! '+n+' me aa gaye');}
+function add(u,m){let d=document.getElementById('chat');d.innerHTML+='<p><b>'+u+':</b> '+m+'</p>';}
+function send(){let v=document.getElementById('msg').value;if(!v)return;add('Love Kush',v);document.getElementById('msg').value='';setTimeout(()=>add('Yaar','Wah Love Kush, sahi bola!'),1000);}
+function back(){document.getElementById('home').style.display='block';document.getElementById('room').style.display='none';}
+</script></body></html>
