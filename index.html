@@ -8,10 +8,10 @@
 .card{background:#ffffffee;border-radius:24px;padding:15px;margin-bottom:12px;box-shadow:0 8px 25px #0002}
 .mut{color:#777;font-size:13px;line-height:1.5}
 input,select{width:100%;padding:13px;border:1.5px solid #eee;border-radius:14px;margin:7px 0;font-size:15px}
-.btn{padding:14px;border-radius:16px;text-align:center;font-weight:900;margin:8px 0;cursor:pointer;color:#fff;background:linear-gradient(90deg,#FF4D6D,#FF7A59)}
+.btn{padding:16px;border-radius:16px;text-align:center;font-weight:900;margin:8px 0;cursor:pointer;color:#fff;background:linear-gradient(90deg,#FF4D6D,#FF7A59);font-size:17px}
 .btn2{background:#111}.btnG{background:#00B894}
-.opt{padding:14px;border-radius:16px;font-weight:800;margin:7px 0;color:#fff;cursor:pointer;display:flex;justify-content:space-between}.opt.sel{outline:3px solid #111}
-.pill{display:inline-block;background:#FFF0F3;color:#FF4D6D;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.opt{padding:16px;border-radius:16px;font-weight:800;margin:7px 0;color:#fff;cursor:pointer;display:flex;justify-content:space-between;border:3px solid transparent}.opt.sel{border-color:#111}
+.pill{display:inline-block;background:#00B894;color:#fff;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:800}
 .paidBanner{background:#111;color:#fff;text-align:center;padding:11px;border-radius:16px;font-weight:900;margin-bottom:12px}
 .wallet{background:linear-gradient(135deg,#111,#333);color:#fff;border-radius:20px;padding:14px;display:flex;justify-content:space-between;align-items:center}
 .wallet b{font-size:18px}.wallet span{font-size:12px;opacity:.8}
@@ -32,59 +32,4 @@ input,select{width:100%;padding:13px;border:1.5px solid #eee;border-radius:14px;
 .wpRow{display:flex;gap:8px;flex-wrap:wrap}.wp{width:52px;height:52px;border-radius:14px;cursor:pointer;border:3px solid #fff;box-shadow:0 2px 8px #0002}.wp.sel{outline:3px solid #FF4D6D}
 .setBox{display:none;background:#FFF7F0;border:2px dashed #FF4D6D;border-radius:18px;padding:13px;margin-top:10px}
 .videoBox{display:none;background:#000;border-radius:18px;overflow:hidden;margin-top:10px}.videoBox iframe{width:100%;height:320px;border:0}
-.rech{display:flex;gap:8px;flex-wrap:wrap}.rech div{background:#FFF0F3;padding:11px;border-radius:16px;font-weight:800;font-size:13px;cursor:pointer;flex:1;text-align:center}
-.followBtn{background:#1877F2;color:#fff;padding:8px 14px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer;display:inline-block}
-.payBox{display:none;background:#FFF7F0;border:2px solid #111;border-radius:18px;padding:14px;margin-top:10px}
-</style></head><body id="bodyBg">
-<div class="top">🏠 KANHA LIVE<small>💰 PAID • Coin • Diamond • Earning</small></div>
-<div class="wrap">
-<div class="paidBanner">💰 PAID MODE ON - Bina Paisa Diye Coin NAHI Milega</div>
-<div class="card" id="loginPage"><h2>👋 ID Banao</h2><p class="mut">Koi password nahi. Sirf Naam dikhega.</p>
-<div class="opt" style="background:#00B894" id="o1" onclick="pick('Mobile','o1')">📱 Mobile se <span>›</span></div>
-<div class="opt" style="background:#DB4437" id="o2" onclick="pick('Gmail','o2')">📧 Gmail se <span>›</span></div>
-<div class="opt" style="background:#1877F2" id="o3" onclick="pick('Facebook','o3')">📘 Facebook se <span>›</span></div>
-<p class="mut">👤 Tum kya banoge?</p>
-<select id="roleSel"><option value="Host">👧 Host - Live aungi, Diamond kamaungi</option><option value="Viewer">👦 Viewer - Coin se Gift karunga</option></select>
-<p id="selTxt" class="pill">👆 Pehle upar se 1 dabao</p><input id="uName" placeholder="Apna Naam"><div class="btn" onclick="makeID()">✅ ID Banao</div>
-<p class="mut" style="text-align:center">Purana FREE Coin khatam karne ke liye Logout karke nayi ID banao.</p></div>
-
-<div id="homePage" style="display:none">
-<div class="wallet"><div><span>🪙 Mere Coin - PAID</span><br><b id="coinTxt">0 Coin</b><br><span>💎 Mere Diamond</span><br><b id="diaTxt">0 Diamond</b></div><div style="text-align:right"><span>💰 Diamond Value</span><br><b id="earnTxt">0 Rs</b><br><span id="roleTxt"></span></div></div>
-<div class="card"><h3>💰 Recharge - Paisa De Ke Coin Lo</h3><p class="mut">100 Rs = 3000 Coin • 500 Rs = 16000 Coin • 1000 Rs = 35000 Coin<br><b>Bina paisa diye Coin NAHI milega.</b></p><div class="rech"><div onclick="openPay(100,3000)">₹100<br>3000 Coin<br><small>PAY KARO</small></div><div onclick="openPay(500,16000)">₹500<br>16000 Coin<br><small>PAY KARO</small></div><div onclick="openPay(1000,35000)">₹1000<br>35000 Coin<br><small>PAY KARO</small></div></div>
-<div class="payBox" id="payBox"><h3>💳 Payment Karo</h3><p class="mut" id="payTxt"></p><p style="background:#fff;padding:10px;border-radius:12px;font-weight:800;text-align:center">UPI ID: <span id="upiId">kanhalive@upi</span><br><small>Apne GPay / PhonePe / Paytm se is UPI pe paisa bhejo</small></p><p class="mut">1. UPI app kholo, upar wali UPI pe paisa bhejo<br>2. Payment ke baad jo <b>UTR / Transaction No.</b> mile, wo yahan likho<br>3. PAY HO GAYA dabao - Coin mil jayega</p><input id="utrInput" placeholder="UTR / Transaction No. likho - jaise 123456789012"><div class="btn btnG" onclick="confirmPay()">✅ PAY HO GAYA - Coin Do</div><div class="btn btn2" onclick="closePay()">Band Karo</div></div>
-<p class="mut">Asli auto-payment ke liye baad me Razorpay / UPI Gateway lagega. Abhi ye UTR wala tareeka hai - jo bhi app chalayega, wo payment check karke Coin dega.</p></div>
-<div class="card"><h3>💎 Diamond Becho - Paisa Lo</h3><p class="mut">15000 Diamond = 100 Rs • Sirf Host bech sakti hai</p><p class="mut" id="sellTxt"></p><div class="btn btnG" onclick="sellDiamond()">💎 Diamond Becho - Paisa Lo</div></div>
-<div class="card"><h3 id="welcome">Hi!</h3><p class="mut" id="myIDInfo"></p><input id="famNameInput" placeholder="Nayi Family ka naam"><div class="btn" onclick="createFamily()">+ Apni Family Banao</div><div class="btn btn2" onclick="logout()">Logout - Purana Coin Khatam Karo</div></div>
-<h3>🔥 Sabki Family</h3><div id="famList"></div></div>
-
-<div id="roomPage" style="display:none">
-<div class="card"><h3 id="curTitle">Room</h3><p class="mut" id="curInfo"></p>
-<div class="wallet" style="margin-bottom:10px"><div><span>🪙 Coin</span><br><b id="coinTxt2">0</b></div><div><span>💎 Diamond</span><br><b id="diaTxt2">0</b></div><div><span>💰 Rs</span><br><b id="earnTxt2">0</b></div></div>
-<div class="act"><div style="background:#111" onclick="backHome()">⬅ Wapas</div><div style="background:#FF8A00" onclick="toggleSetting()">⚙️ SETTING</div><div style="background:#1877F2" onclick="openIB()">💬 IB CHAT</div></div>
-<div class="setBox" id="setBox"><h3>⚙️ Room Setting</h3><p class="mut">🪑 Seat: <b id="seatCountTxt">12</b></p><input type="range" min="4" max="20" step="4" value="12" id="seatRange" oninput="changeSeatCount(this.value)"><p class="mut">🖼️ Wallpaper:</p><div class="wpRow"><div class="wp sel" style="background:linear-gradient(135deg,#FFF6F0,#FFE3EA)" onclick="setWP(0,this)"></div><div class="wp" style="background:linear-gradient(135deg,#A8E6CF,#DCEDC1)" onclick="setWP(1,this)"></div><div class="wp" style="background:linear-gradient(135deg,#FF9A9E,#FECFEF)" onclick="setWP(2,this)"></div><div class="wp" style="background:linear-gradient(135deg,#667EEA,#764BA2)" onclick="setWP(3,this)"></div><div class="wp" style="background:linear-gradient(135deg,#F6D365,#FDA085)" onclick="setWP(4,this)"></div><div class="wp" style="background:linear-gradient(135deg,#111,#444)" onclick="setWP(5,this)"></div></div><p class="mut">🎥 Room Type:</p><select id="roomType" onchange="changeRoomType()"><option value="voice">🎤 Voice Room</option><option value="video">🎥 Video Room</option></select><input id="roomNameEdit" placeholder="Room ka naam badlo"><div class="btn" onclick="saveRoomSetting()">✅ Save</div></div></div>
-
-<div class="card" id="ibCard" style="display:none"><h3>💬 IB Chat - PAID</h3><p class="mut" id="ibInfo"></p><p class="mut">Host ne Follow nahi kiya to har message pe <b>10 Coin</b> katega. Follow kar diya to <b>Free</b>.</p><div id="followArea"></div><input id="ibMsg" placeholder="IB me likho..."><div class="btn" onclick="sendIB()">💬 IB Bhejo - <span id="ibCost">10 Coin</span></div><div class="chat" id="ibChat"></div></div>
-
-<div class="card"><h3>🎤 Voice</h3><p class="mut" id="voiceTxt">Mic OFF</p><div class="act"><div style="background:#00B894" onclick="voiceOn()">🎤 ON</div><div style="background:#FF4D6D" onclick="voiceMute()">🔇 MUTE</div><div style="background:#111" onclick="voiceUnmute()">🔊 UNMUTE</div></div></div>
-<div class="card" id="videoCard" style="display:none"><h3>🎥 Video Room</h3><div class="videoBox" style="display:block"><iframe id="jitsi" allow="camera;microphone" src=""></iframe></div><div class="btn btn2" onclick="stopVideo()">❌ Video Band</div></div>
-<div class="card"><h3>🪑 Seat - <span id="seatHead">12 Seat</span></h3><div class="seats" id="seats"></div></div>
-<div class="card"><h3>⚔️ PK Battle</h3><div class="pkbar"><div id="pkA" style="background:#FF4D6D;width:50%">50</div><div id="pkB" style="background:#1877F2;width:50%">50</div></div><p class="mut" id="pkTxt">PK shuru! Gift bhejo.</p><div class="btn" onclick="startPK()">⚔️ PK START</div></div>
-<div class="card"><h3>🎁 Gifting - PAID - Coin Katega</h3><p class="mut">Gift karoge to Host ko Diamond milega, tumhara Coin katega. Coin nahi hai to Gift nahi jayega.</p><div class="giftRow"><div onclick="sendGift('🌹 Rose',10,10)">🌹 Rose 10 Coin</div><div onclick="sendGift('👑 Crown',1000,1000)">👑 Crown 1000 Coin</div><div onclick="sendGift('🚗 Car',5000,5000)">🚗 Car 5000 Coin</div><div onclick="sendGift('💎 Diamond Gift',10000,10000)">💎 Diamond 10000 Coin</div></div><p class="mut" id="giftTxt">Total Gift: 0</p></div>
-<div class="card"><h3>💬 Live Chat</h3><div class="chat" id="chat"></div></div>
-</div>
-</div>
-<div class="bar" id="chatBar"><input id="msg" placeholder="Kuch likho..."><button onclick="sendMsg()">Send</button></div>
-<script>
-let user=JSON.parse(localStorage.getItem('kanha_user')||'null');
-let type=user?user.type:""; let mySeat=-1; let micStream=null; let isMuted=false; let totalGift=0; let pkA=50; let pkB=50; let seatCount=12; let curWP=0; let isFollowing=false; let hostName="Host"; let pendingPay=null;
-let WPs=['linear-gradient(135deg,#FFF6F0,#FFE3EA)','linear-gradient(135deg,#A8E6CF,#DCEDC1)','linear-gradient(135deg,#FF9A9E,#FECFEF)','linear-gradient(135deg,#667EEA,#764BA2)','linear-gradient(135deg,#F6D365,#FDA085)','linear-gradient(135deg,#111,#444)'];
-let families=JSON.parse(localStorage.getItem('kanha_fam')||'null')||[{name:"Kanha Family",owner:"Aryan",members:128},{name:"Delhi Stars ⭐",owner:"Priya",members:96},{name:"Sharma Parivar",owner:"Rahul",members:74}];
-let seats=Array(20).fill(null);
-function saveFam(){localStorage.setItem('kanha_fam',JSON.stringify(families));}
-function saveUser(){localStorage.setItem('kanha_user',JSON.stringify(user));updateWallet();}
-function updateWallet(){if(!user) return;let rs=Math.floor((user.diamond||0)/15000*100);document.getElementById('coinTxt').innerText=(user.coins||0)+' Coin';document.getElementById('diaTxt').innerText=(user.diamond||0)+' Diamond';document.getElementById('earnTxt').innerText=rs+' Rs';document.getElementById('coinTxt2').innerText=user.coins||0;document.getElementById('diaTxt2').innerText=user.diamond||0;document.getElementById('earnTxt2').innerText=rs;document.getElementById('roleTxt').innerText=user.role==='Host'?'👧 Host':'👦 Viewer';document.getElementById('sellTxt').innerText='Tumhare paas '+(user.diamond||0)+' Diamond hai = '+rs+' Rs banta hai.';}
-function pick(t,id){type=t;['o1','o2','o3'].forEach(x=>document.getElementById(x).classList.remove('sel'));document.getElementById(id).classList.add('sel');document.getElementById('selTxt').innerText='✅ Chuna: '+t;}
-function makeID(){let n=document.getElementById('uName').value.trim();let role=document.getElementById('roleSel').value;if(!type){alert('Pehle 1 chuno');return;}if(!n){alert('Naam likho');return;}let id=n.replace(/\s+/g,'')+'_'+Math.floor(100+Math.random()*900);user={name:n,type:type,id:id,role:role,coins:0,diamond:0};saveUser();showHome();}
-function showHome(){if(!user)return;document.getElementById('loginPage').style.display='none';document.getElementById('homePage').style.display='block';document.getElementById('roomPage').style.display='none';document.getElementById('chatBar').style.display='none';document.getElementById('welcome').innerText='Hi '+user.name+' 👋 - '+(user.role==='Host'?'Host - Diamond kamao':'Viewer - Gift karo');document.getElementById('myIDInfo').innerText='ID: '+user.id+' • Login: '+user.type+' • Role: '+user.role;updateWallet();showLists();}
-function logout(){localStorage.removeItem('kanha_user');location.reload();}
-function showLists(){document.getElementById('famList').innerHTML=families.map((f,i)=>'<div class="fam"><div><b>🏠 '+f.name+'</b><br><span class="mut">Leader: 👑 '+f.owner+' • '+f.members+' Members
+.rech{display:flex
