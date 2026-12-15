@@ -1,9 +1,36 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yaaron Ki Mehfil - Seat Room</title>
-<style>body{margin:0;font-family:Arial;background:#12002b;color:#fff;text-align:center}header{background:#ff2d78;padding:12px;font-weight:900}.top{display:flex;justify-content:space-around;background:#1e004d;padding:10px}.card{background:#fff;color:#000;margin:10px;border-radius:14px;padding:12px}.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.seat{background:#2a0066;color:#fff;border:2px solid #ff2d78;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px;cursor:pointer}.seat.taken{background:#ff2d78}button{background:#ff2d78;color:#fff;border:0;padding:10px 14px;border-radius:20px;margin:4px;font-weight:700}input{padding:10px;border-radius:10px;border:1px solid #ccc;width:90%;margin:5px}.gift{display:inline-block;background:#ffe600;color:#000;padding:8px 10px;border-radius:12px;margin:4px;cursor:pointer}table{width:100%;font-size:14px}</style></head>
+<style>body{margin:0;font-family:Arial;background:#12002b;color:#fff;text-align:center}header{background:#ff2d78;padding:12px;font-weight:900}.top{display:flex;justify-content:space-around;background:#1e004d;padding:10px}.card{background:#fff;color:#000;margin:10px;border-radius:14px;padding:12px}.seat{background:#2a0066;color:#fff;border:2px solid #ff2d78;border-radius:50%;width:70px;height:70px;margin:5px;font-size:13px;cursor:pointer}.seat.taken{background:#ff2d78}button{background:#ff2d78;color:#fff;border:0;padding:10px 14px;border-radius:20px;margin:4px;font-weight:700}input{padding:10px;border-radius:10px;border:1px solid #ccc;width:90%;margin:5px}.gift{display:inline-block;background:#ffe600;color:#000;padding:8px 10px;border-radius:12px;margin:4px;cursor:pointer}</style></head>
 <body>
 <header>🎤 YAARON KI MEHFIL - SEAT ROOM</header>
 <div class="top"><div>🪙 Coin: <b id="coin">3000</b></div><div>👑 <span id="vip">VIP 1</span></div><div>⭐ Level: <b id="lvl">1</b></div></div>
-<div class="card"><h3>🪑 Seats - Seat pe dabao</h3><div class="seats" id="seats"></div><button onclick="mic()">🎤 Mic</button><button onclick="video()">📹 Video</button><button onclick="leave()">🚪 Seat Chhodo</button><p id="mystatus">Tum abhi seat pe nahi ho</p></div>
-<div class="card"><h3>💬 Room Chat - AI Guard On</h3><div id="chat" style="height:120px;overflow:auto;background:#f2f2f2;text-align:left;padding:8px;border-radius:10px"></div><input id="msg" placeholder="Hy likho..."><button onclick="send()">Bhejo</button><p style="font-size:12
+<div class="card"><h3>🪑 Seats - Seat pe dabao</h3>
+<button class="seat" id="seat1" onclick="sit(1)">🪑<br>Seat 1<br>Khali</button>
+<button class="seat" id="seat2" onclick="sit(2)">🪑<br>Seat 2<br>Khali</button>
+<button class="seat" id="seat3" onclick="sit(3)">🪑<br>Seat 3<br>Khali</button>
+<button class="seat" id="seat4" onclick="sit(4)">🪑<br>Seat 4<br>Khali</button>
+<button class="seat" id="seat5" onclick="sit(5)">🪑<br>Seat 5<br>Khali</button>
+<button class="seat" id="seat6" onclick="sit(6)">🪑<br>Seat 6<br>Khali</button>
+<button class="seat" id="seat7" onclick="sit(7)">🪑<br>Seat 7<br>Khali</button>
+<button class="seat" id="seat8" onclick="sit(8)">🪑<br>Seat 8<br>Khali</button>
+<br><button onclick="mic()">🎤 Mic</button><button onclick="video()">📹 Video</button><button onclick="leave()">🚪 Seat Chhodo</button><p id="mystatus">Tum abhi seat pe nahi ho</p></div>
+<div class="card"><h3>💬 Room Chat - AI Guard On</h3><div id="chat" style="height:120px;overflow:auto;background:#f2f2f2;text-align:left;padding:8px;border-radius:10px"></div><input id="msg" placeholder="Hy likho..."><button onclick="send()">Bhejo</button></div>
+<div class="card"><h3>🎁 Gift</h3><div id="gifts"></div><p>Total Gifting: <b id="totalGift">0</b> Coin</p></div>
+<div class="card"><h3>👨‍👩‍👧 Family</h3><input id="famName" placeholder="Family ka naam"><button onclick="makeFamily()">Family Banao</button><p id="famOut">Abhi koi Family nahi hai</p><button onclick="doTask()">✅ Task: Family me Hy Msg</button></div>
+<div class="card"><h3>💰 Recharge - VIP Level</h3><button onclick="recharge(3000)">3000 Coin - VIP 1</button><button onclick="recharge(6000)">6000 Coin - VIP 2</button><button onclick="recharge(12000)">12000 Coin - VIP 3</button><button onclick="recharge(50000)">50000 Coin - VIP 5</button><p id="vipOut"></p></div>
+<div class="card"><h3>🏆 Room Event - Top Gifter</h3><p>1st: <span id="e1">-</span> | 2nd: <span id="e2">-</span> | 3rd: <span id="e3">-</span></p></div>
+<script>
+let coin=3000,total=0,mySeat=-1;
+let gifts=[[10,'🌹 Phool'],[20,'❤️ Dil'],[100,'🧸 Teddy'],[500,'🚗 Car'],[5000,'👑 Crown'],[100000,'🏰 Bangla']];
+let gDiv=document.getElementById('gifts');gifts.forEach(g=>{let s=document.createElement('span');s.className='gift';s.innerText=g[1]+' - '+g[0]+' Coin';s.onclick=()=>sendGift(g[0],g[1]);gDiv.appendChild(s)});
+function sit(i){if(mySeat!=-1){alert('Pehle purani seat chhodo');return}mySeat=i;let b=document.getElementById('seat'+i);b.classList.add('taken');b.innerHTML='🧑<br>Tum<br>Seat '+i;document.getElementById('mystatus').innerText='Tum Seat '+i+' pe baithe ho';alert('Tum Seat '+i+' pe baith gaye!')}
+function leave(){if(mySeat==-1)return;let b=document.getElementById('seat'+mySeat);b.classList.remove('taken');b.innerHTML='🪑<br>Seat '+mySeat+'<br>Khali';mySeat=-1;document.getElementById('mystatus').innerText='Tum abhi seat pe nahi ho'}
+function mic(){alert(mySeat==-1?'Pehle seat pe baitho':'🎤 Mic On')}function video(){alert(mySeat==-1?'Pehle seat pe baitho':'📹 Video On')}
+let bad=['madarchod','behenchod','bhosdi','chutiya','gaandu','randi','lodu','kutta','harami'];
+function send(){let m=document.getElementById('msg').value.trim();if(!m)return;let low=m.toLowerCase();if(bad.some(w=>low.includes(w))){document.getElementById('chat').innerHTML+='<div>🤖 AI Guard: Gaali di, MUTE + 1 Ghante KICK!</div>';alert('AI ne Mute + Kick kiya');document.getElementById('msg').value='';return}document.getElementById('chat').innerHTML+='<div><b>Tum:</b> '+m+'</div>';document.getElementById('msg').value=''}
+function sendGift(c,name){if(coin<c){alert('Coin kam hai, Recharge karo');return}coin-=c;total+=c;document.getElementById('coin').innerText=coin;document.getElementById('totalGift').innerText=total;document.getElementById('chat').innerHTML+='<div>🎁 Tumne '+name+' bheja ('+c+' Coin)</div>';if(total>=1000)document.getElementById('e3').innerText='Tum';if(total>=3000)document.getElementById('e2').innerText='Tum';if(total>=5000)document.getElementById('e1').innerText='Tum 👑';alert(name+' bhej diya!')}
+function makeFamily(){let n=document.getElementById('famName').value||'Meri Family';document.getElementById('famOut').innerText='✅ Family ban gayi: '+n;alert('Family ban gayi: '+n)}
+function doTask(){coin+=200;document.getElementById('coin').innerText=coin;alert('✅ Task poora! +200 Coin mile')}
+function recharge(c){coin+=c;let vip=c>=50000?'VIP 5':c>=12000?'VIP 3':c>=6000?'VIP 2':'VIP 1';document.getElementById('vip').innerText=vip;document.getElementById('coin').innerText=coin;document.getElementById('vipOut').innerText='🎉 Ab tum '+vip+' ho!';alert('Recharge Done! Tum ab '+vip+' ho')}
+</script></body></html>
