@@ -6,9 +6,8 @@ body{margin:0;font-family:Arial;background:#fff7f0;padding-bottom:20px}
 input{width:90%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
 .btn{background:#ff4d6d;color:#fff;padding:14px;border-radius:15px;font-weight:bold;margin:6px 0}
 .btnB{background:#111;color:#fff;padding:13px;border-radius:15px;font-weight:bold;margin:6px 0}
-.btnFB{background:#1877F2;color:#fff;padding:14px;border-radius:15px;font-weight:bold;margin:6px 0}
-.btnG{background:#DB4437;color:#fff;padding:14px;border-radius:15px;font-weight:bold;margin:6px 0}
-.btnM{background:#00b894;color:#fff;padding:14px;border-radius:15px;font-weight:bold;margin:6px 0}
+.opt{padding:14px;border-radius:15px;font-weight:bold;margin:6px 0;color:#fff}
+.sel{outline:3px solid #111}
 .fam{background:#fff;margin:10px 12px;padding:12px;border-radius:15px;display:flex;justify-content:space-between;align-items:center}
 .join{background:#00b894;color:#fff;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13px}
 .seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px}
@@ -18,56 +17,53 @@ input{width:90%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px
 .chat{background:#fff;margin:12px;border-radius:15px;padding:10px}
 .btns{display:flex;gap:8px;padding:0 12px}
 .btns div{flex:1;padding:12px;text-align:center;border-radius:15px;font-weight:bold;color:#fff;font-size:12px}
-.videoBox{display:none;margin:12px;background:#000;border-radius:15px;overflow:hidden}
-.videoBox iframe{width:100%;height:320px;border:0}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:8px;gap:6px}
 .bar input{flex:1;padding:11px;border:1px solid #ddd;border-radius:20px}
-.popup{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#0008;z-index:99}
-.popup .in{background:#fff;margin:60px 15px;padding:18px;border-radius:18px;text-align:center}
 </style></head><body>
 <div class="top">🏠 KANHA LIVE - <span id="topUser">ID Banao</span></div>
 
 <div class="card" id="loginPage">
-<h2 style="margin:0">👋 ID Banao - 3 Option</h2><p style="font-size:12px;color:#666">Sab Private rahega 🔒 - Kisi ko nahi dikhega</p>
-<div class="btnM" onclick="openMobile()">📱 1. Mobile No. se ID Banao</div>
-<div class="btnG" onclick="openGmail()">📧 2. Gmail se ID Banao</div>
-<div class="btnFB" onclick="openFB()">📘 3. Facebook se ID Banao</div>
-<p id="selectedShow" style="font-weight:bold;color:#ff4d6d">Upar se koi 1 dabao - Uska box khulega</p>
+<h2 style="margin:0">👋 ID Banao - 3 Option</h2>
+<p style="font-size:12px;color:#666">Koi Password nahi - Sirf Naam se ID banegi</p>
+<div class="opt" style="background:#00b894" id="o1" onclick="pick('Mobile','o1')">📱 1. Mobile No. se</div>
+<div class="opt" style="background:#DB4437" id="o2" onclick="pick('Gmail','o2')">📧 2. Gmail se</div>
+<div class="opt" style="background:#1877F2" id="o3" onclick="pick('Facebook','o3')">📘 3. Facebook se</div>
+<p id="selectedShow" style="font-weight:bold;color:#ff4d6d">Pehle upar se 1 dabao</p>
 <input id="uName" placeholder="Apna Naam - jaise Aryan">
-<input id="uID" placeholder="Pehle upar se 1 dabao">
-<input id="uPass" type="password" placeholder="Password - jaise 1234">
 <div class="btn" onclick="makeID()">✅ ID BANAO - Ho Gaya</div>
 </div>
-
-<div class="popup" id="moPop"><div class="in"><h2 style="color:#00b894;margin:0">📱 Mobile Login</h2><p>Mobile No. se Login karo</p><input id="moID" type="tel" placeholder="Mobile No. - 9876543210"><input id="moPass" type="password" placeholder="Password"><div class="btnM" onclick="useMobile()">Log In - ID Banao</div><div class="btnB" onclick="closePop()">Band Karo</div></div></div>
-<div class="popup" id="gmPop"><div class="in"><h2 style="color:#DB4437;margin:0">Google</h2><p>Gmail se Login karo</p><input id="gmID" placeholder="Gmail - aryan@gmail.com"><input id="gmPass" type="password" placeholder="Gmail Password"><div class="btnG" onclick="useGmail()">Log In - ID Banao</div><div class="btnB" onclick="closePop()">Band Karo</div></div></div>
-<div class="popup" id="fbPop"><div class="in"><h2 style="color:#1877F2;margin:0">facebook</h2><p>Facebook se Login karo</p><input id="fbID" placeholder="Facebook ID / Mobile / Gmail"><input id="fbPass" type="password" placeholder="Facebook Password"><div class="btnFB" onclick="useFB()">Log In - ID Banao</div><div class="btnB" onclick="closePop()">Band Karo</div></div></div>
 
 <div id="homePage" style="display:none">
 <div class="card"><h3 style="margin:0" id="welcome">Hi!</h3><p style="font-size:13px;color:#666" id="myIDInfo"></p>
 <input id="famNameInput" placeholder="Nayi Family ka naam likho">
 <div class="btn" onclick="createFamily()">+ APNI FAMILY BANAO</div>
 </div>
-<h3 style="padding:0 12px">🔥 Sabki Family - Man Chahi Family me JAO</h3>
+<h3 style="padding:0 12px">🔥 Sabki Family</h3>
 <div id="famList"></div>
 </div>
 
 <div id="roomPage" style="display:none">
-<div class="card"><h3 style="margin:0" id="curTitle">Room</h3><p style="font-size:13px;color:#666" id="curInfo"></p><div class="btnB" onclick="backHome()">⬅ Wapas - Sabki Family</div></div>
+<div class="card"><h3 style="margin:0" id="curTitle">Room</h3><p style="font-size:13px;color:#666" id="curInfo"></p><div class="btnB" onclick="backHome()">⬅ Wapas</div></div>
 <div class="seats" id="seats"></div>
 <div style="padding:0 12px"><input id="seatName" placeholder="Apna naam - phir seat dabao"></div>
-<div class="btns" style="margin-top:8px"><div style="background:#111" onclick="share()">📤 SHARE</div><div style="background:#ff4d6d" onclick="alert('Gift - Rose 10, Crown 1000')">🎁 GIFT</div><div style="background:#00b894" onclick="startTalk()">🎤 MIC / VIDEO</div></div>
-<div class="videoBox" id="videoBox"><iframe id="jitsi" allow="camera;microphone" src=""></iframe><div style="background:#111;color:#fff;padding:8px;text-align:center" onclick="stopTalk()">❌ Video Band</div></div>
+<div class="btns" style="margin-top:8px"><div style="background:#111" onclick="alert(location.href)">📤 SHARE</div><div style="background:#ff4d6d" onclick="alert('Gift - Rose 10')">🎁 GIFT</div><div style="background:#00b894" onclick="alert('Mic - Abhi chat se baat karo')">🎤 MIC</div></div>
 <div class="chat" id="chat"></div>
 </div>
 <div class="bar" id="chatBar" style="display:none"><input id="msg" placeholder="Say something..."><button onclick="send()" style="background:#111;color:#fff;border:0;padding:11px;border-radius:20px">Send</button></div>
 
 <script>
 let user=null, type="";
-let families=[{name:"Kanha Family",owner:"Aryan",members:12,lv:5},{name:"Sharma Family",owner:"Rahul",members:8,lv:3},{name:"Delhi Stars",owner:"Priya",members:20,lv:7},{name:"Love Family",owner:"Sneha",members:5,lv:2}];
+let families=[{name:"Kanha Family",owner:"Aryan",members:12},{name:"Sharma Family",owner:"Rahul",members:8},{name:"Delhi Stars",owner:"Priya",members:20}];
 let seats=[]; for(let i=0;i<20;i++) seats.push("");
-function openMobile(){ document.getElementById("moPop").style.display="block"; }
-function openGmail(){ document.getElementById("gmPop").style.display="block"; }
-function openFB(){ document.getElementById("fbPop").style.display="block"; }
-function closePop(){ document.getElementById("moPop").style.display="none"; document.getElementById("gmPop").style.display="none"; document.getElementById("fbPop").style.display="none"; }
-function useMobile(){ let v=document.getElementById("moID").value; if(!v){alert("Mobile No. likho");return;} type="Mobile"; document.getElementById("uID").value=v; document.getElementById("selectedShow").innerText="✅ Mobile se Login ho
+function pick(t,id){ type=t; document.getElementById("o1").classList.remove("sel"); document.getElementById("o2").classList.remove("sel"); document.getElementById("o3").classList.remove("sel"); document.getElementById(id).classList.add("sel"); document.getElementById("selectedShow").innerText="✅ Chuna: "+t+" - Ab Naam likh ke ID BANAO dabao"; }
+function makeID(){ let n=document.getElementById("uName").value; if(!type){alert("Pehle upar se 1 dabao - Mobile / Gmail / Facebook");return;} if(!n){alert("Naam likho");return;} user={name:n,type:type}; document.getElementById("loginPage").style.display="none"; document.getElementById("homePage").style.display="block"; document.getElementById("topUser").innerText=n+" ✅"; document.getElementById("welcome").innerText="Hi "+n+" 👋 - ID Ban Gayi! ("+type+")"; document.getElementById("myIDInfo").innerText="Login: "+type+" • ID: "+n+"_"+Math.floor(Math.random()*1000); document.getElementById("seatName").value=n; showLists(); }
+function showLists(){ document.getElementById("famList").innerHTML=families.map((f,i)=>'<div class="fam"><div><b>🏠 '+f.name+'</b><br><small>Owner: '+f.owner+' • '+f.members+' Members</small></div><div class="join" onclick="joinFamily('+i+')">JOIN</div></div>').join(''); }
+function createFamily(){ let n=document.getElementById("famNameInput").value; if(!n){alert("Family ka naam likho");return;} families.unshift({name:n,owner:user.name,members:1}); showLists(); alert("Badhai ho! "+n+" ban gayi!"); }
+function joinFamily(i){ let f=families[i]; f.members++; showLists(); openRoom(f); }
+function openRoom(f){ document.getElementById("homePage").style.display="none"; document.getElementById("roomPage").style.display="block"; document.getElementById("chatBar").style.display="flex"; document.getElementById("curTitle").innerText="🏠 "+f.name; document.getElementById("curInfo").innerText="Owner: "+f.owner+" • Tum: "+user.name; document.getElementById("chat").innerHTML="<p><b>System:</b> Tum "+f.name+" me aa gaye.</p>"; showSeats(); }
+function backHome(){ document.getElementById("roomPage").style.display="none"; document.getElementById("chatBar").style.display="none"; document.getElementById("homePage").style.display="block"; }
+function showSeats(){ document.getElementById("seats").innerHTML=seats.map((n,i)=>'<div class="seat" onclick="joinSeat('+i+')"><div class="c">'+(n?"👤":"+ ")+'</div><p>'+(i+1)+' '+(n?n:"Khaali")+'</p></div>').join(''); }
+function joinSeat(i){ let n=document.getElementById("seatName").value||user.name; if(seats[i]){alert(seats[i]+" hai");return;} seats[i]=n; showSeats(); document.getElementById("chat").innerHTML+="<p><b>"+n+"</b> Seat "+(i+1)+" pe baith gaya</p>"; }
+function send(){ let v=document.getElementById("msg").value; if(!v) return; document.getElementById("chat").innerHTML+="<p><b>"+user.name+":</b> "+v+"</p>"; document.getElementById("msg").value=""; }
+showLists();
+</script></body></html>
