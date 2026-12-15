@@ -4,10 +4,11 @@ body{margin:0;font-family:Arial;background:#fff7f0;padding-bottom:20px}
 .top{background:#ff4d6d;color:#fff;padding:13px;text-align:center;font-size:18px;font-weight:bold}
 .card{background:#fff;margin:12px;padding:14px;border-radius:16px;text-align:center}
 input{width:90%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
-.tabs{display:flex;gap:6px}
-.tabs div{flex:1;padding:14px;border-radius:12px;background:#eee;font-weight:bold;font-size:13px;border:2px solid #eee}
 .btn{background:#ff4d6d;color:#fff;padding:14px;border-radius:15px;font-weight:bold;margin:6px 0}
 .btnB{background:#111;color:#fff;padding:13px;border-radius:15px;font-weight:bold;margin:6px 0}
+.btnFB{background:#1877F2;color:#fff;padding:14px;border-radius:15px;font-weight:bold;margin:6px 0}
+.btnG{background:#DB4437;color:#fff;padding:14px;border-radius:15px;font-weight:bold;margin:6px 0}
+.btnM{background:#00b894;color:#fff;padding:14px;border-radius:15px;font-weight:bold;margin:6px 0}
 .fam{background:#fff;margin:10px 12px;padding:12px;border-radius:15px;display:flex;justify-content:space-between;align-items:center}
 .join{background:#00b894;color:#fff;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13px}
 .seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px}
@@ -21,20 +22,26 @@ input{width:90%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px
 .videoBox iframe{width:100%;height:320px;border:0}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:8px;gap:6px}
 .bar input{flex:1;padding:11px;border:1px solid #ddd;border-radius:20px}
+.popup{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#0008;z-index:99}
+.popup .in{background:#fff;margin:60px 15px;padding:18px;border-radius:18px;text-align:center}
 </style></head><body>
 <div class="top">🏠 KANHA LIVE - <span id="topUser">ID Banao</span></div>
 
 <div class="card" id="loginPage">
-<h2 style="margin:0">👋 ID Banao - 3 Option</h2>
-<p style="font-size:12px;color:#666">Number / Gmail Private rahega - Kisi ko nahi dikhega 🔒</p>
-<div class="tabs"><div id="t1" onclick="setTab('Mobile')">📱 Mobile</div><div id="t2" onclick="setTab('Gmail')">📧 Gmail</div><div id="t3" onclick="setTab('Facebook')">📘 Facebook</div></div>
-<p id="selectedShow" style="font-size:16px;font-weight:bold;color:#ff4d6d;margin:10px 0">Abhi: 📱 Mobile se ID ban rahi hai</p>
+<h2 style="margin:0">👋 ID Banao - 3 Option</h2><p style="font-size:12px;color:#666">Sab Private rahega 🔒 - Kisi ko nahi dikhega</p>
+<div class="btnM" onclick="openMobile()">📱 1. Mobile No. se ID Banao</div>
+<div class="btnG" onclick="openGmail()">📧 2. Gmail se ID Banao</div>
+<div class="btnFB" onclick="openFB()">📘 3. Facebook se ID Banao</div>
+<p id="selectedShow" style="font-weight:bold;color:#ff4d6d">Upar se koi 1 dabao - Uska box khulega</p>
 <input id="uName" placeholder="Apna Naam - jaise Aryan">
-<input id="uID" placeholder="Mobile No. likho - jaise 9876543210">
+<input id="uID" placeholder="Pehle upar se 1 dabao">
 <input id="uPass" type="password" placeholder="Password - jaise 1234">
 <div class="btn" onclick="makeID()">✅ ID BANAO - Ho Gaya</div>
-<p style="font-size:11px;color:#999">🔒 Tumhara No. / Gmail sirf tumko dikhega, dusron ko sirf Naam dikhega</p>
 </div>
+
+<div class="popup" id="moPop"><div class="in"><h2 style="color:#00b894;margin:0">📱 Mobile Login</h2><p>Mobile No. se Login karo</p><input id="moID" type="tel" placeholder="Mobile No. - 9876543210"><input id="moPass" type="password" placeholder="Password"><div class="btnM" onclick="useMobile()">Log In - ID Banao</div><div class="btnB" onclick="closePop()">Band Karo</div></div></div>
+<div class="popup" id="gmPop"><div class="in"><h2 style="color:#DB4437;margin:0">Google</h2><p>Gmail se Login karo</p><input id="gmID" placeholder="Gmail - aryan@gmail.com"><input id="gmPass" type="password" placeholder="Gmail Password"><div class="btnG" onclick="useGmail()">Log In - ID Banao</div><div class="btnB" onclick="closePop()">Band Karo</div></div></div>
+<div class="popup" id="fbPop"><div class="in"><h2 style="color:#1877F2;margin:0">facebook</h2><p>Facebook se Login karo</p><input id="fbID" placeholder="Facebook ID / Mobile / Gmail"><input id="fbPass" type="password" placeholder="Facebook Password"><div class="btnFB" onclick="useFB()">Log In - ID Banao</div><div class="btnB" onclick="closePop()">Band Karo</div></div></div>
 
 <div id="homePage" style="display:none">
 <div class="card"><h3 style="margin:0" id="welcome">Hi!</h3><p style="font-size:13px;color:#666" id="myIDInfo"></p>
@@ -56,39 +63,11 @@ input{width:90%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px
 <div class="bar" id="chatBar" style="display:none"><input id="msg" placeholder="Say something..."><button onclick="send()" style="background:#111;color:#fff;border:0;padding:11px;border-radius:20px">Send</button></div>
 
 <script>
-let user=null, type="Mobile";
+let user=null, type="";
 let families=[{name:"Kanha Family",owner:"Aryan",members:12,lv:5},{name:"Sharma Family",owner:"Rahul",members:8,lv:3},{name:"Delhi Stars",owner:"Priya",members:20,lv:7},{name:"Love Family",owner:"Sneha",members:5,lv:2}];
 let seats=[]; for(let i=0;i<20;i++) seats.push("");
-function setTab(t){ type=t;
- document.getElementById("t1").style.background=t=="Mobile"?"#111":"#eee"; document.getElementById("t1").style.color=t=="Mobile"?"#fff":"#000"; document.getElementById("t1").style.border=t=="Mobile"?"2px solid #ff4d6d":"2px solid #eee";
- document.getElementById("t2").style.background=t=="Gmail"?"#111":"#eee"; document.getElementById("t2").style.color=t=="Gmail"?"#fff":"#000"; document.getElementById("t2").style.border=t=="Gmail"?"2px solid #ff4d6d":"2px solid #eee";
- document.getElementById("t3").style.background=t=="Facebook"?"#111":"#eee"; document.getElementById("t3").style.color=t=="Facebook"?"#fff":"#000"; document.getElementById("t3").style.border=t=="Facebook"?"2px solid #ff4d6d":"2px solid #eee";
- document.getElementById("uID").placeholder = t=="Mobile"?"Mobile No. likho - jaise 9876543210" : t=="Gmail"?"Gmail likho - jaise aryan@gmail.com" : "Facebook ID likho - jaise aryan123";
- document.getElementById("selectedShow").innerText = t=="Mobile"?"Abhi: 📱 Mobile se ID ban rahi hai" : t=="Gmail"?"Abhi: 📧 Gmail se ID ban rahi hai" : "Abhi: 📘 Facebook se ID ban rahi hai";
- document.getElementById("uID").value="";
-}
-setTab("Mobile");
-function hideID(v){ if(!v) return ""; if(v.length>4) return v.slice(0,2)+"****"+v.slice(-4); return "****"; }
-function makeID(){
- let n=document.getElementById("uName").value; let g=document.getElementById("uID").value;
- if(!n||!g){ alert("Naam aur "+type+" dono likho"); return; }
- user={name:n,raw:g,show:hideID(g),type:type};
- document.getElementById("loginPage").style.display="none"; document.getElementById("homePage").style.display="block";
- document.getElementById("topUser").innerText=n+" ✅";
- document.getElementById("welcome").innerText="Hi "+n+" 👋 - ID Ban Gayi!";
- document.getElementById("myIDInfo").innerText="Tumhari ID: "+user.show+" • Login: "+type+" • 🔒 Private - Dusron ko sirf tumhara Naam dikhega";
- document.getElementById("seatName").value=n; showLists();
-}
-function showLists(){ document.getElementById("famList").innerHTML=families.map((f,i)=>'<div class="fam"><div><b>🏠 '+f.name+'</b><br><small>Owner: '+f.owner+' • '+f.members+' Members • LV '+f.lv+'</small></div><div class="join" onclick="joinFamily('+i+')">JOIN</div></div>').join(''); }
-function createFamily(){ let n=document.getElementById("famNameInput").value; if(!n){alert("Family ka naam likho");return;} families.unshift({name:n,owner:user.name,members:1,lv:1}); showLists(); alert("Badhai ho! "+n+" ban gayi!"); }
-function joinFamily(i){ let f=families[i]; f.members++; showLists(); openRoom(f); }
-function openRoom(f){ document.getElementById("homePage").style.display="none"; document.getElementById("roomPage").style.display="block"; document.getElementById("chatBar").style.display="flex"; document.getElementById("curTitle").innerText="🏠 "+f.name; document.getElementById("curInfo").innerText="Owner: "+f.owner+" • Tum: "+user.name+" • Tumhari ID Private 🔒"; document.getElementById("chat").innerHTML="<p><b>System:</b> Tum "+f.name+" me aa gaye - Seat pe baitho.</p>"; showSeats(); }
-function backHome(){ document.getElementById("roomPage").style.display="none"; document.getElementById("chatBar").style.display="none"; document.getElementById("homePage").style.display="block"; stopTalk(); }
-function showSeats(){ document.getElementById("seats").innerHTML=seats.map((n,i)=>'<div class="seat" onclick="joinSeat('+i+')"><div class="c">'+(n?"👤":"+ ")+'</div><p>'+(i+1)+' '+(n?n:"Khaali")+'</p></div>').join(''); }
-function joinSeat(i){ let n=document.getElementById("seatName").value||user.name; if(seats[i]){alert(seats[i]+" hai");return;} seats[i]=n; showSeats(); document.getElementById("chat").innerHTML+="<p><b>"+n+"</b> Seat "+(i+1)+" pe baith gaya</p>"; }
-function send(){ let v=document.getElementById("msg").value; if(!v) return; document.getElementById("chat").innerHTML+="<p><b>"+user.name+":</b> "+v+"</p>"; document.getElementById("msg").value=""; }
-function share(){ prompt("Link copy karo:",location.href); }
-function startTalk(){ document.getElementById("videoBox").style.display="block"; document.getElementById("jitsi").src="https://meet.jit.si/KanhaLive-"+Math.floor(Math.random()*10000)+"#userInfo.displayName=\""+user.name+"\""; alert("Camera / Mic Allow karo!"); }
-function stopTalk(){ document.getElementById("videoBox").style.display="none"; document.getElementById("jitsi").src=""; }
-showLists();
-</script></body></html>
+function openMobile(){ document.getElementById("moPop").style.display="block"; }
+function openGmail(){ document.getElementById("gmPop").style.display="block"; }
+function openFB(){ document.getElementById("fbPop").style.display="block"; }
+function closePop(){ document.getElementById("moPop").style.display="none"; document.getElementById("gmPop").style.display="none"; document.getElementById("fbPop").style.display="none"; }
+function useMobile(){ let v=document.getElementById("moID").value; if(!v){alert("Mobile No. likho");return;} type="Mobile"; document.getElementById("uID").value=v; document.getElementById("selectedShow").innerText="✅ Mobile se Login ho
