@@ -1,24 +1,56 @@
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanha Live - Family App</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanha Live</title>
 <style>
 body{margin:0;font-family:Arial;background:#fff7f0;padding-bottom:20px}
 .top{background:#ff4d6d;color:#fff;padding:13px;text-align:center;font-size:18px;font-weight:bold}
 .card{background:#fff;margin:12px;padding:14px;border-radius:16px;text-align:center}
 input{width:90%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
+.tabs{display:flex;gap:6px}
+.tabs div{flex:1;padding:12px;border-radius:12px;background:#eee;font-weight:bold;font-size:13px}
+.tabs .on{background:#111;color:#fff}
 .btn{background:#ff4d6d;color:#fff;padding:14px;border-radius:15px;font-weight:bold;margin:6px 0}
 .btnB{background:#111;color:#fff;padding:13px;border-radius:15px;font-weight:bold;margin:6px 0}
-.btnG{background:#1877F2;color:#fff;padding:13px;border-radius:15px;font-weight:bold;margin:6px 0}
-.btnR{background:#DB4437;color:#fff;padding:13px;border-radius:15px;font-weight:bold;margin:6px 0}
 .fam{background:#fff;margin:10px 12px;padding:12px;border-radius:15px;display:flex;justify-content:space-between;align-items:center}
-.fam b{font-size:15px}
-.fam small{color:#666}
 .join{background:#00b894;color:#fff;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13px}
 .seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px}
 .seat{background:#fff;border-radius:15px;padding:10px 0;text-align:center}
 .seat .c{width:48px;height:48px;background:#ffe0e8;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:20px}
 .seat p{font-size:11px;margin:4px 0 0}
-.chat{background:#fff;margin:12px;border-radius:15px;padding:10px;min-height:60px}
-.chat p{font-size:13px;margin:4px 0}
+.chat{background:#fff;margin:12px;border-radius:15px;padding:10px}
 .btns{display:flex;gap:8px;padding:0 12px}
 .btns div{flex:1;padding:12px;text-align:center;border-radius:15px;font-weight:bold;color:#fff;font-size:12px}
 .videoBox{display:none;margin:12px;background:#000;border-radius:15px;overflow:hidden}
-.video
+.videoBox iframe{width:100%;height:320px;border:0}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:8px;gap:6px}
+.bar input{flex:1;padding:11px;border:1px solid #ddd;border-radius:20px}
+</style></head><body>
+<div class="top">🏠 KANHA LIVE - <span id="topUser">ID Banao</span></div>
+
+<div class="card" id="loginPage">
+<h2 style="margin:0">👋 ID Banao - 3 Option</h2>
+<p style="font-size:12px;color:#666">Number / Gmail Private rahega - Kisi ko nahi dikhega 🔒</p>
+<div class="tabs"><div id="t1" class="on" onclick="setTab('Mobile')">📱 Mobile</div><div id="t2" onclick="setTab('Gmail')">📧 Gmail</div><div id="t3" onclick="setTab('Facebook')">📘 Facebook</div></div>
+<input id="uName" placeholder="Apna Naam - jaise Aryan">
+<input id="uID" placeholder="Mobile No. likho - jaise 9876543210">
+<input id="uPass" type="password" placeholder="Password - jaise 1234">
+<div class="btn" onclick="makeID()">✅ ID BANAO - Ho Gaya</div>
+<p style="font-size:11px;color:#999">🔒 Tumhara No. / Gmail sirf tumko dikhega, dusron ko sirf Naam dikhega</p>
+</div>
+
+<div id="homePage" style="display:none">
+<div class="card"><h3 style="margin:0" id="welcome">Hi!</h3><p style="font-size:13px;color:#666" id="myIDInfo"></p>
+<input id="famNameInput" placeholder="Nayi Family ka naam likho">
+<div class="btn" onclick="createFamily()">+ APNI FAMILY BANAO</div>
+</div>
+<h3 style="padding:0 12px">🔥 Sabki Family - Man Chahi Family me JAO</h3>
+<div id="famList"></div>
+</div>
+
+<div id="roomPage" style="display:none">
+<div class="card"><h3 style="margin:0" id="curTitle">Room</h3><p style="font-size:13px;color:#666" id="curInfo"></p><div class="btnB" onclick="backHome()">⬅ Wapas - Sabki Family</div></div>
+<div class="seats" id="seats"></div>
+<div style="padding:0 12px"><input id="seatName" placeholder="Apna naam - phir seat dabao"></div>
+<div class="btns" style="margin-top:8px"><div style="background:#111" onclick="share()">📤 SHARE</div><div style="background:#ff4d6d" onclick="alert('Gift - Rose 10, Crown 1000')">🎁 GIFT</div><div style="background:#00b894" onclick="startTalk()">🎤 MIC / VIDEO</div></div>
+<div class="videoBox" id="videoBox"><iframe id="jitsi" allow="camera;microphone" src=""></iframe><div style="background:#111;color:#fff;padding:8px;text-align:center" onclick="stopTalk()">❌ Video Band</div></div>
+<div class="chat" id="chat"></div>
+</div>
+<div class="bar" id="chatBar" style="display:none"><input id="msg" placeholder="Say something..."><button onclick="send()" style="background:#111;color:#fff;border:0;padding:11px;border-radius
