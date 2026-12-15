@@ -1,53 +1,77 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanha Live - Voice Room</title>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanha Live - Sundar Room</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#FFF6F0;padding-bottom:95px}
-.top{position:sticky;top:0;background:linear-gradient(90deg,#FF4D6D,#FF7A59);color:#fff;padding:13px;text-align:center;font-weight:800}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#FFF6F0;padding-bottom:95px;transition:.3s}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#FF4D6D,#FF7A59,#FFB347);color:#fff;padding:14px;text-align:center;font-weight:900;font-size:20px;text-shadow:0 2px 6px #0003}
+.top small{display:block;font-weight:400;font-size:12px}
 .wrap{max-width:480px;margin:auto;padding:12px}
-.card{background:#fff;border-radius:20px;padding:15px;margin-bottom:12px;box-shadow:0 4px 16px #0001}
+.card{background:#ffffffee;border-radius:24px;padding:16px;margin-bottom:12px;box-shadow:0 8px 25px #0002}
 .mut{color:#777;font-size:13px;line-height:1.5}
-input{width:100%;padding:13px;border:1.5px solid #eee;border-radius:14px;margin:7px 0;font-size:15px}
-.btn{padding:14px;border-radius:15px;text-align:center;font-weight:800;margin:8px 0;cursor:pointer;color:#fff;background:#FF4D6D}
-.btn2{background:#111}.opt{padding:14px;border-radius:15px;font-weight:700;margin:7px 0;color:#fff;cursor:pointer;display:flex;justify-content:space-between}.opt.sel{outline:3px solid #111}
-.pill{display:inline-block;background:#FFF0F3;color:#FF4D6D;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
-.fam{background:#fff;border-radius:18px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 12px #0001}
-.join{background:#00B894;color:#fff;padding:10px 16px;border-radius:20px;font-weight:800;font-size:13px;cursor:pointer}
-.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.seat{background:#fff;border-radius:16px;padding:10px 4px;text-align:center;box-shadow:0 3px 10px #0001;cursor:pointer;position:relative}
-.seat .c{width:52px;height:52px;background:#FFE3EA;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:22px}
-.seat.mine .c{background:#FF4D6D;color:#fff}.seat.muted .c{background:#ddd}.seat.admin .c{outline:3px solid gold}
-.seat p{font-size:11px;margin:4px 0 0}.seat small{font-size:10px;color:#888}
-.micBtn{font-size:10px;background:#111;color:#fff;padding:4px 7px;border-radius:10px;display:inline-block;margin-top:4px}
-.adminBtn{font-size:10px;background:#FF4D6D;color:#fff;padding:4px 7px;border-radius:10px;display:inline-block;margin:2px 1px}
+input,select{width:100%;padding:13px;border:1.5px solid #eee;border-radius:14px;margin:7px 0;font-size:15px}
+.btn{padding:14px;border-radius:16px;text-align:center;font-weight:900;margin:8px 0;cursor:pointer;color:#fff;background:linear-gradient(90deg,#FF4D6D,#FF7A59);box-shadow:0 4px 12px #FF4D6D55}
+.btn2{background:#111;box-shadow:none}.opt{padding:14px;border-radius:16px;font-weight:800;margin:7px 0;color:#fff;cursor:pointer;display:flex;justify-content:space-between}.opt.sel{outline:3px solid #111}
+.pill{display:inline-block;background:#FFF0F3;color:#FF4D6D;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.fam{background:linear-gradient(135deg,#fff,#FFF0F3);border-radius:20px;padding:13px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 14px #0001;border:1px solid #FFE0E8}
+.join{background:#00B894;color:#fff;padding:10px 16px;border-radius:20px;font-weight:900;font-size:13px;cursor:pointer}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.seat{background:#fff;border-radius:18px;padding:10px 4px;text-align:center;box-shadow:0 4px 12px #0001;cursor:pointer;border:2px solid #FFF0F3}
+.seat .c{width:54px;height:54px;background:linear-gradient(135deg,#FFE3EA,#FFD1DC);border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 3px 8px #0001}
+.seat.mine{border-color:#FF4D6D;background:#FFF0F3}.seat.mine .c{background:#FF4D6D;color:#fff}.seat.muted .c{background:#ddd}.seat.admin .c{outline:3px solid gold}
+.seat p{font-size:11px;margin:4px 0 0;font-weight:700}.seat small{font-size:10px;color:#888}
+.micBtn{font-size:10px;background:#111;color:#fff;padding:4px 8px;border-radius:10px;display:inline-block;margin-top:4px}
+.adminBtn{font-size:10px;background:#FF4D6D;color:#fff;padding:4px 8px;border-radius:10px;display:inline-block;margin:2px 1px}
 .chat{background:#fff;border-radius:18px;padding:10px;min-height:110px}.chat p{margin:7px 0;font-size:14px}
-.act{display:flex;gap:8px}.act div{flex:1;padding:12px;text-align:center;border-radius:15px;font-weight:800;color:#fff;font-size:12px;cursor:pointer}
+.act{display:flex;gap:8px}.act div{flex:1;padding:13px;text-align:center;border-radius:16px;font-weight:900;color:#fff;font-size:12px;cursor:pointer}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:none;padding:9px;gap:8px;max-width:480px;margin:auto;box-shadow:0 -3px 15px #0002}.bar input{margin:0;border-radius:25px}.bar button{background:#111;color:#fff;border:0;padding:12px 14px;border-radius:25px;font-weight:800}
-.pkbar{display:flex;height:18px;border-radius:20px;overflow:hidden;margin:8px 0}.pkbar div{text-align:center;color:#fff;font-size:11px;font-weight:800;line-height:18px}
-.giftRow{display:flex;gap:6px;flex-wrap:wrap}.giftRow div{background:#FFF0F3;padding:9px 10px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
-</style></head><body>
-<div class="top">🏠 KANHA LIVE<small>Voice Room • Admin Power • PK Gifting</small></div>
+.pkbar{display:flex;height:20px;border-radius:20px;overflow:hidden;margin:8px 0}.pkbar div{text-align:center;color:#fff;font-size:11px;font-weight:900;line-height:20px}
+.giftRow{display:flex;gap:6px;flex-wrap:wrap}.giftRow div{background:#FFF0F3;padding:10px 11px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer}
+.wpRow{display:flex;gap:8px;flex-wrap:wrap}.wp{width:52px;height:52px;border-radius:14px;cursor:pointer;border:3px solid #fff;box-shadow:0 2px 8px #0002}.wp.sel{outline:3px solid #FF4D6D}
+.setBox{display:none;background:#FFF7F0;border:2px dashed #FF4D6D;border-radius:18px;padding:13px;margin-top:10px}
+.videoBox{display:none;background:#000;border-radius:18px;overflow:hidden;margin-top:10px}.videoBox iframe{width:100%;height:320px;border:0}
+.range{width:100%}
+</style></head><body id="bodyBg">
+<div class="top">🏠 KANHA LIVE<small>💖 Sundar Family • Sundar Room • Video Room</small></div>
 <div class="wrap">
-<div class="card" id="loginPage"><h2>👋 ID Banao</h2><p class="mut">Koi password nahi. Sirf Naam dikhega.</p>
+<div class="card" id="loginPage"><h2>👋 Namaste! ID Banao</h2><p class="mut">Koi password nahi. Sirf Naam dikhega.</p>
 <div class="opt" style="background:#00B894" id="o1" onclick="pick('Mobile','o1')">📱 Mobile se <span>›</span></div>
 <div class="opt" style="background:#DB4437" id="o2" onclick="pick('Gmail','o2')">📧 Gmail se <span>›</span></div>
 <div class="opt" style="background:#1877F2" id="o3" onclick="pick('Facebook','o3')">📘 Facebook se <span>›</span></div>
-<p id="selTxt" class="pill">👆 Upar se 1 chuno</p><input id="uName" placeholder="Apna Naam"><div class="btn" onclick="makeID()">✅ ID Banao</div></div>
+<p id="selTxt" class="pill">👆 Pehle upar se 1 dabao, phir ID Banao dabao</p><input id="uName" placeholder="Apna Naam - jaise Naz"><div class="btn" onclick="makeID()">✅ ID Banao - Andar Jao</div></div>
 
-<div id="homePage" style="display:none"><div class="card"><h3 id="welcome">Hi!</h3><p class="mut" id="myIDInfo"></p><input id="famNameInput" placeholder="Nayi Family ka naam"><div class="btn" onclick="createFamily()">+ Apni Family Banao - Tum Leader Banoge</div><div class="btn btn2" onclick="logout()">Logout</div></div><h3>🔥 Sabki Family</h3><div id="famList"></div></div>
+<div id="homePage" style="display:none"><div class="card"><h3 id="welcome">Hi!</h3><p class="mut" id="myIDInfo"></p><input id="famNameInput" placeholder="Nayi Family ka naam"><div class="btn" onclick="createFamily()">+ Apni Family Banao - Tum Leader 👑</div><div class="btn btn2" onclick="logout()">Logout</div></div><h3>🔥 Sabki Family - Sundar Family</h3><div id="famList"></div></div>
 
 <div id="roomPage" style="display:none">
-<div class="card"><h3 id="curTitle">Room</h3><p class="mut" id="curInfo"></p><div class="btn btn2" onclick="backHome()">⬅ Wapas</div></div>
+<div class="card"><h3 id="curTitle">Room</h3><p class="mut" id="curInfo"></p>
+<div class="act"><div style="background:#111" onclick="backHome()">⬅ Wapas</div><div style="background:#FF8A00" onclick="toggleSetting()">⚙️ ROOM SETTING</div></div>
+<div class="setBox" id="setBox">
+<h3>⚙️ Room Setting - Sirf Leader</h3>
+<p class="mut">🪑 Seat Kitni Ho? <b id="seatCountTxt">12</b></p>
+<input type="range" min="4" max="20" step="4" value="12" class="range" id="seatRange" oninput="changeSeatCount(this.value)">
+<p class="mut">🖼️ Room Background / Wallpaper Chuno:</p>
+<div class="wpRow">
+<div class="wp sel" style="background:linear-gradient(135deg,#FFF6F0,#FFE3EA)" onclick="setWP(0,this)"></div>
+<div class="wp" style="background:linear-gradient(135deg,#A8E6CF,#DCEDC1)" onclick="setWP(1,this)"></div>
+<div class="wp" style="background:linear-gradient(135deg,#FF9A9E,#FECFEF)" onclick="setWP(2,this)"></div>
+<div class="wp" style="background:linear-gradient(135deg,#667EEA,#764BA2)" onclick="setWP(3,this)"></div>
+<div class="wp" style="background:linear-gradient(135deg,#F6D365,#FDA085)" onclick="setWP(4,this)"></div>
+<div class="wp" style="background:linear-gradient(135deg,#111,#444)" onclick="setWP(5,this)"></div>
+</div>
+<p class="mut">🎥 Room Type:</p>
+<select id="roomType" onchange="changeRoomType()"><option value="voice">🎤 Voice Room - Sirf Awaz</option><option value="video">🎥 Video Room - Sabka Camera</option></select>
+<input id="roomNameEdit" placeholder="Room ka naam badlo">
+<div class="btn" onclick="saveRoomSetting()">✅ Setting Save Karo</div>
+</div>
+</div>
 
-<div class="card"><h3>🎤 Voice Control</h3>
-<p class="mut" id="voiceTxt">Mic OFF hai - Voice dabao</p>
-<div class="act"><div style="background:#00B894" onclick="voiceOn()">🎤 VOICE ON</div><div style="background:#FF4D6D" onclick="voiceMute()">🔇 MUTE</div><div style="background:#111" onclick="voiceUnmute()">🔊 UNMUTE</div></div>
-<p class="mut">Voice ON karte hi browser Mic mangega - Allow dabao.</p></div>
+<div class="card"><h3>🎤 Voice Control</h3><p class="mut" id="voiceTxt">Mic OFF hai</p><div class="act"><div style="background:#00B894" onclick="voiceOn()">🎤 VOICE ON</div><div style="background:#FF4D6D" onclick="voiceMute()">🔇 MUTE</div><div style="background:#111" onclick="voiceUnmute()">🔊 UNMUTE</div></div></div>
 
-<div class="card"><h3>🪑 Seat - Baitho + Admin Power</h3><div class="seats" id="seats"></div><p class="mut">👑 = Leader / Admin. Leader kisi ko bhi Mute / Kick kar sakta hai.</p></div>
+<div class="card" id="videoCard" style="display:none"><h3>🎥 Video Room LIVE</h3><div class="videoBox" id="videoBox" style="display:block"><iframe id="jitsi" allow="camera;microphone" src=""></iframe></div><div class="btn btn2" onclick="stopVideo()">❌ Video Band</div></div>
 
-<div class="card"><h3>⚔️ PK Battle - Gift se Jeeto</h3><p class="mut"><b id="pkLeft">Meri Team</b> VS <b id="pkRight">Dusri Team</b></p><div class="pkbar"><div id="pkA" style="background:#FF4D6D;width:50%">50</div><div id="pkB" style="background:#1877F2;width:50%">50</div></div><p class="mut" id="pkTxt">PK shuru! Gift bhejo, apni team ko jitao.</p><div class="btn" onclick="startPK()">⚔️ PK START</div></div>
+<div class="card"><h3>🪑 Seat - <span id="seatHead">12 Seat</span></h3><div class="seats" id="seats"></div><p class="mut">Ek seat dabao. Dusri daboge to purani khaali.</p></div>
 
-<div class="card"><h3>🎁 Gifting</h3><div class="giftRow"><div onclick="sendGift('🌹 Rose',10)">🌹 Rose 10</div><div onclick="sendGift('👑 Crown',1000)">👑 Crown 1000</div><div onclick="sendGift('🚗 Car',5000)">🚗 Car 5000</div><div onclick="sendGift('💎 Diamond',10000)">💎 Diamond 10000</div></div><p class="mut" id="giftTxt">Total Gift: 0 • Meri Team PK Score: 0</p></div>
+<div class="card"><h3>⚔️ PK Battle</h3><p class="mut"><b id="pkLeft">Meri Team</b> VS <b>Dusri Team</b></p><div class="pkbar"><div id="pkA" style="background:#FF4D6D;width:50%">50</div><div id="pkB" style="background:#1877F2;width:50%">50</div></div><p class="mut" id="pkTxt">PK shuru! Gift bhejo.</p><div class="btn" onclick="startPK()">⚔️ PK START</div></div>
+
+<div class="card"><h3>🎁 Gifting</h3><div class="giftRow"><div onclick="sendGift('🌹 Rose',10)">🌹 Rose 10</div><div onclick="sendGift('👑 Crown',1000)">👑 Crown 1000</div><div onclick="sendGift('🚗 Car',5000)">🚗 Car 5000</div><div onclick="sendGift('💎 Diamond',10000)">💎 Diamond 10000</div></div><p class="mut" id="giftTxt">Total Gift: 0</p></div>
 
 <div class="card"><h3>💬 Live Chat</h3><div class="chat" id="chat"></div></div>
 </div>
@@ -56,31 +80,38 @@ input{width:100%;padding:13px;border:1.5px solid #eee;border-radius:14px;margin:
 <script>
 let user=JSON.parse(localStorage.getItem('kanha_user')||'null');
 let type=user?user.type:""; let mySeat=-1; let micStream=null; let isMuted=false; let totalGift=0; let pkA=50; let pkB=50;
-let families=JSON.parse(localStorage.getItem('kanha_fam')||'null')||[{name:"Kanha Family",owner:"Aryan",members:128},{name:"Delhi Stars ⭐",owner:"Priya",members:96},{name:"Sharma Parivar",owner:"Rahul",members:74},{name:"Love Family ❤️",owner:"Sneha",members:52}];
-let seats=[]; for(let i=0;i<12;i++) seats.push(null);
+let seatCount=12; let curWP=0;
+let WPs=['linear-gradient(135deg,#FFF6F0,#FFE3EA)','linear-gradient(135deg,#A8E6CF,#DCEDC1)','linear-gradient(135deg,#FF9A9E,#FECFEF)','linear-gradient(135deg,#667EEA,#764BA2)','linear-gradient(135deg,#F6D365,#FDA085)','linear-gradient(135deg,#111,#444)'];
+let families=JSON.parse(localStorage.getItem('kanha_fam')||'null')||[{name:"Kanha Family",owner:"Aryan",members:128},{name:"Delhi Stars ⭐",owner:"Priya",members:96},{name:"Sharma Parivar",owner:"Rahul",members:74}];
+let seats=Array(20).fill(null);
 function saveFam(){localStorage.setItem('kanha_fam',JSON.stringify(families));}
-function pick(t,id){type=t;['o1','o2','o3'].forEach(x=>document.getElementById(x).classList.remove('sel'));document.getElementById(id).classList.add('sel');document.getElementById('selTxt').innerText='✅ Chuna: '+t;}
-function makeID(){let n=document.getElementById('uName').value.trim();if(!type){alert('Pehle 1 chuno');return;}if(!n){alert('Naam likho');return;}let id=n.replace(/\s+/g,'')+'_'+Math.floor(100+Math.random()*900);user={name:n,type:type,id:id};localStorage.setItem('kanha_user',JSON.stringify(user));showHome();}
+function pick(t,id){type=t;['o1','o2','o3'].forEach(x=>document.getElementById(x).classList.remove('sel'));document.getElementById(id).classList.add('sel');document.getElementById('selTxt').innerText='✅ Chuna: '+t+' - Ab ID Banao dabao';}
+function makeID(){let n=document.getElementById('uName').value.trim();if(!type){alert('Pehle upar se 1 dabao - Mobile / Gmail / Facebook');return;}if(!n){alert('Naam likho');return;}let id=n.replace(/\s+/g,'')+'_'+Math.floor(100+Math.random()*900);user={name:n,type:type,id:id};localStorage.setItem('kanha_user',JSON.stringify(user));showHome();}
 function showHome(){if(!user)return;document.getElementById('loginPage').style.display='none';document.getElementById('homePage').style.display='block';document.getElementById('roomPage').style.display='none';document.getElementById('chatBar').style.display='none';document.getElementById('welcome').innerText='Hi '+user.name+' 👋';document.getElementById('myIDInfo').innerText='ID: '+user.id+' • Login: '+user.type;showLists();}
 function logout(){localStorage.removeItem('kanha_user');location.reload();}
 function showLists(){document.getElementById('famList').innerHTML=families.map((f,i)=>'<div class="fam"><div><b>🏠 '+f.name+'</b><br><span class="mut">Leader: 👑 '+f.owner+' • '+f.members+' Members</span></div><div class="join" onclick="joinFamily('+i+')">JOIN</div></div>').join('');}
 function createFamily(){let n=document.getElementById('famNameInput').value.trim();if(!n){alert('Family ka naam likho');return;}families.unshift({name:n,owner:user.name,members:1});saveFam();showLists();alert('Badhai ho! Tum 👑 Leader ban gaye - '+n);}
 let curFam=null; let isAdmin=false;
 function joinFamily(i){curFam=families[i];curFam.members++;saveFam();showLists();openRoom();}
-function openRoom(){isAdmin=(curFam.owner===user.name);document.getElementById('homePage').style.display='none';document.getElementById('roomPage').style.display='block';document.getElementById('chatBar').style.display='flex';document.getElementById('curTitle').innerText='🏠 '+curFam.name+(isAdmin?' 👑 Tum Leader Ho':'');document.getElementById('curInfo').innerText='Leader: 👑 '+curFam.owner+' • Tum: '+user.name+(isAdmin?' • Tumko Admin Power hai - Kisi ko Mute / Kick kar sakte ho':'');document.getElementById('chat').innerHTML='<p><b>System:</b> '+user.name+' aa gaya 🎉</p>';seats=Array(12).fill(null);mySeat=-1;showSeats();document.getElementById('pkLeft').innerText=curFam.name;document.getElementById('pkRight').innerText='Dusri Family';}
-function backHome(){document.getElementById('roomPage').style.display='none';document.getElementById('chatBar').style.display='none';document.getElementById('homePage').style.display='block';if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}}
-function showSeats(){document.getElementById('seats').innerHTML=seats.map((s,i)=>{if(!s) return '<div class="seat" onclick="joinSeat('+i+')"><div class="c">+</div><p>'+(i+1)+'. Khaali</p><small>Baithne ke liye dabao</small></div>';let adminBadge=s.name===curFam.owner?' 👑':'';let muteIcon=s.muted?'🔇':'🎤';return '<div class="seat '+(i===mySeat?'mine':'')+' '+(s.muted?'muted':'')+' '+(s.name===curFam.owner?'admin':'')+'" onclick="joinSeat('+i+')"><div class="c">'+(s.muted?'🔇':'👤')+'</div><p>'+(i+1)+'. '+s.name+adminBadge+'</p><small>'+muteIcon+' '+(s.muted?'Muted':'Voice ON')+'</small>'+(isAdmin && s.name!==user.name?'<br><span class="adminBtn" onclick="event.stopPropagation();adminMute('+i+')">Mute</span><span class="adminBtn" style="background:#111" onclick="event.stopPropagation();adminKick('+i+')">Kick</span>':'')+(i===mySeat?'<br><span class="micBtn" onclick="event.stopPropagation();toggleMyMute()">'+(isMuted?'🔊 Unmute':'🔇 Mute Me')+'</span>':'')+'</div>';}).join('');}
+function openRoom(){isAdmin=(curFam.owner===user.name);document.getElementById('homePage').style.display='none';document.getElementById('roomPage').style.display='block';document.getElementById('chatBar').style.display='flex';document.getElementById('curTitle').innerText='🏠 '+curFam.name+(isAdmin?' 👑 Tum Leader Ho':'');document.getElementById('curInfo').innerText='Leader: 👑 '+curFam.owner+' • Tum: '+user.name+(isAdmin?' • Setting tum badal sakte ho':'');document.getElementById('chat').innerHTML='<p><b>System:</b> '+user.name+' aa gaya 🎉</p>';seats=Array(20).fill(null);mySeat=-1;showSeats();document.getElementById('pkLeft').innerText=curFam.name;}
+function backHome(){document.getElementById('roomPage').style.display='none';document.getElementById('chatBar').style.display='none';document.getElementById('homePage').style.display='block';}
+function toggleSetting(){let b=document.getElementById('setBox');b.style.display=b.style.display==='block'?'none':'block';if(!isAdmin){alert('Setting sirf Leader badal sakta hai. Apni Family banao to tum Leader ban jaoge.');}}
+function changeSeatCount(v){seatCount=parseInt(v);document.getElementById('seatCountTxt').innerText=v;document.getElementById('seatHead').innerText=v+' Seat';showSeats();}
+function setWP(i,el){curWP=i;document.querySelectorAll('.wp').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');document.getElementById('bodyBg').style.background=WPs[i];document.getElementById('chat').innerHTML+='<p>🖼️ Wallpaper badal gaya!</p>';}
+function changeRoomType(){let t=document.getElementById('roomType').value;if(t==='video'){document.getElementById('videoCard').style.display='block';document.getElementById('jitsi').src='https://meet.jit.si/KanhaLive-'+curFam.name.replace(/\s+/g,'')+'-'+Math.floor(Math.random()*1000)+'#userInfo.displayName="'+user.name+'"';document.getElementById('chat').innerHTML+='<p>🎥 <b>Video Room ON!</b> Camera Allow karo.</p>';}else{document.getElementById('videoCard').style.display='none';document.getElementById('jitsi').src='';}}
+function stopVideo(){document.getElementById('videoCard').style.display='none';document.getElementById('jitsi').src='';document.getElementById('roomType').value='voice';}
+function saveRoomSetting(){let rn=document.getElementById('roomNameEdit').value.trim();if(rn){curFam.name=rn;document.getElementById('curTitle').innerText='🏠 '+rn;saveFam();showLists();}alert('✅ Setting Save Ho Gayi! Seat: '+seatCount+' • Wallpaper: Badal Gaya • Room: '+document.getElementById('roomType').value);document.getElementById('setBox').style.display='none';}
+function showSeats(){let show=seats.slice(0,seatCount);document.getElementById('seats').innerHTML=show.map((s,i)=>{if(!s) return '<div class="seat" onclick="joinSeat('+i+')"><div class="c">+</div><p>'+(i+1)+'. Khaali</p><small>Baitho</small></div>';return '<div class="seat '+(i===mySeat?'mine':'')+' '+(s.muted?'muted':'')+' '+(s.name===curFam.owner?'admin':'')+'" onclick="joinSeat('+i+')"><div class="c">'+(s.muted?'🔇':'👤')+'</div><p>'+(i+1)+'. '+s.name+(s.name===curFam.owner?' 👑':'')+'</p><small>'+(s.muted?'🔇 Muted':'🎤 Voice ON')+'</small>'+(isAdmin && s.name!==user.name?'<br><span class="adminBtn" onclick="event.stopPropagation();adminMute('+i+')">Mute</span><span class="adminBtn" style="background:#111" onclick="event.stopPropagation();adminKick('+i+')">Kick</span>':'')+(i===mySeat?'<br><span class="micBtn" onclick="event.stopPropagation();toggleMyMute()">'+(isMuted?'🔊 Unmute':'🔇 Mute Me')+'</span>':'')+'</div>';}).join('');}
 function joinSeat(i){if(i===mySeat){alert('Tum isi seat pe ho');return;}if(seats[i]){alert(seats[i].name+' is seat pe hai');return;}if(mySeat>=0) seats[mySeat]=null;seats[i]={name:user.name,muted:false};mySeat=i;showSeats();document.getElementById('chat').innerHTML+='<p><b>'+user.name+'</b> Seat '+(i+1)+' pe baith gaya 🪑</p>';}
 function adminMute(i){seats[i].muted=!seats[i].muted;showSeats();document.getElementById('chat').innerHTML+='<p>👑 Leader ne <b>'+seats[i].name+'</b> ko '+(seats[i].muted?'🔇 Mute':'🔊 Unmute')+' kiya</p>';}
 function adminKick(i){let n=seats[i].name;seats[i]=null;if(i===mySeat) mySeat=-1;showSeats();document.getElementById('chat').innerHTML+='<p>👑 Leader ne <b>'+n+'</b> ko Kick kiya ❌</p>';}
-async function voiceOn(){try{micStream=await navigator.mediaDevices.getUserMedia({audio:true});isMuted=false;document.getElementById('voiceTxt').innerText='🎤 Voice ON hai - Tum bol sakte ho';if(mySeat>=0){seats[mySeat].muted=false;showSeats();}alert('Voice ON! Mic Allow ho gaya.');}catch(e){alert('Mic Allow karo - Browser ne roka hai. Allow dabao.');}}
-function voiceMute(){isMuted=true;if(micStream) micStream.getAudioTracks().forEach(t=>t.enabled=false);document.getElementById('voiceTxt').innerText='🔇 Tum Muted ho - Koi tumko nahi sunega';if(mySeat>=0){seats[mySeat].muted=true;showSeats();}}
-function voiceUnmute(){isMuted=false;if(micStream) micStream.getAudioTracks().forEach(t=>t.enabled=true);document.getElementById('voiceTxt').innerText='🔊 Tum Unmuted ho - Sab sunenge';if(mySeat>=0){seats[mySeat].muted=false;showSeats();}}
+async function voiceOn(){try{micStream=await navigator.mediaDevices.getUserMedia({audio:true});isMuted=false;document.getElementById('voiceTxt').innerText='🎤 Voice ON hai';if(mySeat>=0){seats[mySeat].muted=false;showSeats();}alert('Voice ON!');}catch(e){alert('Mic Allow karo.');}}
+function voiceMute(){isMuted=true;if(micStream) micStream.getAudioTracks().forEach(t=>t.enabled=false);document.getElementById('voiceTxt').innerText='🔇 Tum Muted ho';if(mySeat>=0){seats[mySeat].muted=true;showSeats();}}
+function voiceUnmute(){isMuted=false;if(micStream) micStream.getAudioTracks().forEach(t=>t.enabled=true);document.getElementById('voiceTxt').innerText='🔊 Tum Unmuted ho';if(mySeat>=0){seats[mySeat].muted=false;showSeats();}}
 function toggleMyMute(){if(isMuted) voiceUnmute(); else voiceMute();}
 function sendMsg(){let v=document.getElementById('msg').value.trim();if(!v)return;document.getElementById('chat').innerHTML+='<p><b>'+user.name+':</b> '+v+'</p>';document.getElementById('msg').value='';}
-function sendGift(name,pts){totalGift+=pts;pkA=Math.min(95,pkA+pts/200);pkB=100-pkA;document.getElementById('pkA').style.width=pkA+'%';document.getElementById('pkA').innerText=Math.round(pkA);document.getElementById('pkB').style.width=pkB+'%';document.getElementById('pkB').innerText=Math.round(pkB);document.getElementById('giftTxt').innerText='Total Gift: '+totalGift+' • Meri Team PK: '+Math.round(pkA)+' vs '+Math.round(pkB);document.getElementById('chat').innerHTML+='<p>🎁 <b>'+user.name+'</b> ne '+name+' bheja!</p>';if(pkA>=80) document.getElementById('pkTxt').innerText='🏆 Meri Team Jeet Rahi Hai!';}
-function startPK(){pkA=50;pkB=50;totalGift=0;document.getElementById('pkA').style.width='50%';document.getElementById('pkB').style.width='50%';document.getElementById('pkTxt').innerText='⚔️ PK Start! Gift bhejo, team ko jitao!';document.getElementById('chat').innerHTML+='<p>⚔️ <b>PK START!</b> Gift bhejo!</p>';}
-function doShare(){if(navigator.share){navigator.share({title:'Kanha Live',text:'Meri Family me aao!',url:location.href})}else{prompt('Link copy karo:',location.href)}}
+function sendGift(name,pts){totalGift+=pts;pkA=Math.min(95,pkA+pts/200);pkB=100-pkA;document.getElementById('pkA').style.width=pkA+'%';document.getElementById('pkA').innerText=Math.round(pkA);document.getElementById('pkB').style.width=pkB+'%';document.getElementById('pkB').innerText=Math.round(pkB);document.getElementById('giftTxt').innerText='Total Gift: '+totalGift+' • PK: '+Math.round(pkA)+' vs '+Math.round(pkB);document.getElementById('chat').innerHTML+='<p>🎁 <b>'+user.name+'</b> ne '+name+' bheja!</p>';}
+function startPK(){pkA=50;pkB=50;totalGift=0;document.getElementById('pkA').style.width='50%';document.getElementById('pkB').style.width='50%';document.getElementById('pkTxt').innerText='⚔️ PK Start! Gift bhejo!';document.getElementById('chat').innerHTML+='<p>⚔️ <b>PK START!</b></p>';}
 document.getElementById('msg').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
 if(user){pick(user.type,user.type==='Mobile'?'o1':user.type==='Gmail'?'o2':'o3');showHome();}
 showLists();
