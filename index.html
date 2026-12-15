@@ -1,75 +1,117 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kanha Farmhouse Room</title>
+<title>Family Live - Real Rooms</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#000}
-.room{position:relative;min-height:100vh;background:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800') center/cover;padding-bottom:140px}
-.top{padding:10px;color:#fff;text-shadow:0 1px 4px #000;display:flex;justify-content:space-between;align-items:center}
-.top img{width:46px;height:46px;border-radius:50%;border:2px solid gold}
-.top b{font-size:16px}.top small{font-size:11px}
-.badge{background:#ffcc00;color:#000;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:bold}
-.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px}
-.seat{text-align:center;color:#fff;text-shadow:0 1px 3px #000;cursor:pointer}
-.seat .av{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:22px;margin:auto;overflow:hidden;backdrop-filter:blur(2px)}
+body{background:#fff7f0;padding-bottom:70px}
+.top{position:sticky;top:0;background:#fff;padding:12px;z-index:10;box-shadow:0 1px 5px #0001}
+.top b{font-size:22px}.top small{color:#777}
+.coinBar{display:flex;gap:8px;margin-top:8px}
+.coinBar div{flex:1;background:#fff0f3;padding:8px;border-radius:12px;text-align:center;font-size:13px;font-weight:bold}
+.coinBar button{background:#ff4d6d;color:#fff;border:0;padding:6px 12px;border-radius:20px;font-weight:bold}
+.tabs{display:flex;gap:16px;margin-top:10px;font-weight:bold}
+.tabs span{padding-bottom:4px}.tabs .on{color:#ff4d6d;border-bottom:3px solid #ff4d6d}
+.card{background:#fff;margin:10px;padding:12px;border-radius:16px;box-shadow:0 2px 10px #0001;cursor:pointer;display:flex;gap:12px;align-items:center}
+.card img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.card h3{font-size:16px}.card p{font-size:12px;color:#777;margin:3px 0}
+.tag{background:#ffe0e8;color:#ff4d6d;font-size:11px;padding:2px 8px;border-radius:20px}
+.lv{background:#ffd700;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:bold}
+.create{background:#111;color:#fff;margin:10px;padding:14px;border-radius:16px;text-align:center;font-weight:bold;cursor:pointer}
+#roomView{display:none}
+.rhead{background:linear-gradient(180deg,#7a2a00,#c96a00);color:#fff;padding:12px;border-radius:0 0 20px 20px}
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:14px}
+.seat{text-align:center;cursor:pointer}
+.seat .av{width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;margin:auto;border:2px solid gold;overflow:hidden}
 .seat .av img{width:100%;height:100%;object-fit:cover}
-.seat small{display:block;font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden}.seat span{font-size:10px;background:#0008;padding:1px 6px;border-radius:10px}
-.join{position:absolute;left:50%;transform:translateX(-50%);top:48%;background:#000a;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px}
-.chat{position:fixed;bottom:130px;left:10px;right:10px;color:#fff;font-size:13px;text-shadow:0 1px 3px #000}
-.chat p{margin:4px 0}.chat b{color:#ffd700}
-.bar{position:fixed;bottom:70px;left:0;right:0;display:flex;gap:6px;padding:8px}
-.bar input{flex:1;border-radius:20px;border:0;padding:11px}
-.bar button{border:0;border-radius:50%;width:44px;height:44px;font-size:18px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;display:flex;justify-content:space-around;padding:10px 0;font-size:11px;text-align:center}
-.bottom div{cursor:pointer}
-#menu{display:none;position:fixed;bottom:70px;left:0;right:0;background:#222;color:#fff;border-radius:20px 20px 0 0;padding:14px;z-index:20}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:11px}
-.games div{background:#333;padding:10px;border-radius:12px;cursor:pointer}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:11px;margin-top:12px}
-.tools div{padding:8px;cursor:pointer}
-#gift{display:none;position:fixed;bottom:70px;left:0;right:0;background:#fff;border-radius:20px 20px 0 0;padding:14px;z-index:30}
+.seat small{font-size:11px}.seat span{font-size:10px;color:#999}
+.chat{margin:10px;background:#fff;border-radius:14px;padding:10px;min-height:90px}
+.chat p{font-size:13px;margin:5px 0}.chat b{color:#ff4d6d}
+.bar{position:fixed;bottom:52px;left:0;right:0;background:#fff;display:flex;gap:6px;padding:8px;border-top:1px solid #eee}
+.bar input{flex:1;border:1px solid #eee;border-radius:20px;padding:10px}
+.bar button{border:0;border-radius:20px;padding:10px 12px;font-weight:bold}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;display:flex;justify-content:space-around;padding:10px 0;font-size:11px;z-index:20;text-align:center}
+.bottom div{cursor:pointer}.bottom .on{color:#ff4d6d}
+#box{display:none;position:fixed;bottom:60px;left:0;right:0;background:#fff;border-radius:20px 20px 0 0;padding:14px;z-index:30;max-height:60vh;overflow:auto}
 .gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
 .gifts div{border:1px solid #eee;border-radius:12px;padding:8px;cursor:pointer}
-#emoji{display:none;position:fixed;bottom:70px;left:0;right:0;background:#222;padding:14px;border-radius:20px 20px 0 0;z-index:30;font-size:28px;text-align:center}
+input[type=text]{width:100%;padding:10px;border:1px solid #ddd;border-radius:12px;margin:6px 0}
 </style></head><body>
-<div class="room">
-<div class="top"><div style="display:flex;gap:8px;align-items:center"><img src="https://i.pravatar.cc/100?img=12"><div><b>🍁 Kanha 🍁</b><br><small>ID: 9552005</small></div><span class="badge">🏆 Daily TOP 50+</span></div><div><span class="badge">Room Points 750K</span><br><small style="background:#0008;padding:3px 8px;border-radius:12px">⏱ 03:23:40</small></div></div>
-<div style="text-align:right;padding:0 10px"><button onclick="alert('Room introduction\n🍁 Kanha 🍁 farmhouse')" style="background:#0008;color:#fff;border:0;padding:6px 10px;border-radius:20px">Room introduction ℹ️</button> <button style="background:#ff4d6d;color:#fff;border:0;padding:6px 10px;border-radius:20px">⚡ PK</button></div>
-<div class="seats" id="seats"></div>
-<div class="join" id="joinMsg">VIP1 LÅuBa A... joined</div>
-</div>
-<div class="chat" id="chat"><p><b>AAMIR RZA:</b> good bye</p><p><b>Kashish ❤️:</b> @AAMIR RZA alvida</p></div>
-<div class="bar"><input id="inp" placeholder="Say something..."><button onclick="showGift()">🎁</button><button onclick="showEmoji()">😊</button><button onclick="showMenu()">⋯</button><button onclick="send()" style="background:#ff4d6d;color:#fff">➤</button></div>
+<div class="top" id="homeTop"><b>🏠 Family Live</b><br><small>Real log, Real Family, Real Room</small>
+<div class="coinBar"><div>🪙 Coin: <span id="myCoin">0</span></div><div>💎 Diamond: <span id="myDia">0</span></div><div>ID LV <span id="myLv">1</span> | VIP <span id="myVip">0</span></div><button onclick="recharge()">Recharge</button></div>
+<div class="tabs"><span class="on" onclick="tab(this)">Family</span><span onclick="tab(this)">Rooms</span><span onclick="tab(this)">Girls Free</span></div></div>
 
-<div id="menu"><b>Interactive Games</b><div class="games"><div onclick="game('Lucky Bag')">🎁<br>Lucky Bag</div><div onclick="game('Lucky Adventure')">🎲<br>Lucky Adventure</div><div onclick="game('Party Square')">🎉<br>Party Square</div><div onclick="game('Super Winner')">🏆<br>Super Winner</div></div><b>Basic Tools</b><div class="tools"><div onclick="alert('Shared!')">↗️<br>Share</div><div onclick="toggleMute(this)">🔊<br>Room Mute</div><div onclick="alert('Music ON 🎵')">🎵<br>Music</div><div onclick="alert('Beauty ON ✨')">✨<br>Beauty</div><div onclick="alert('Store')">🛍️<br>Store</div><div onclick="alert('Camera Flipped')">🔄<br>Flip Camera</div><div onclick="alert('Welcome Message ON')">👋<br>Welcome Message</div><div onclick="alert('Screen Cleared')">🧹<br>Clear Screen</div></div><br><button onclick="hideMenu()" style="width:100%;padding:10px;border-radius:20px;border:0">Close ✕</button></div>
-<div id="gift"><b>🎁 Send Gift</b> <span style="float:right" onclick="hideGift()">✕</span><br><small>Coins: 605</small><div class="gifts" id="giftList"></div><br><button onclick="doGift()" style="width:100%;background:#ff4d6d;color:#fff;border:0;padding:12px;border-radius:20px;font-weight:bold">Send Gift</button></div>
-<div id="emoji"><span onclick="emo('😂')">😂</span> <span onclick="emo('❤️')">❤️</span> <span onclick="emo('😍')">😍</span> <span onclick="emo('🔥')">🔥</span> <span onclick="emo('👏')">👏</span> <span onclick="emo('😭')">😭</span><br><button onclick="hideEmoji()" style="margin-top:10px;padding:8px 20px;border-radius:20px;border:0">Close</button></div>
-<div class="bottom"><div onclick="location.reload()">🏠<br>Home</div><div>🌙<br>Moments</div><div style="color:#ff4d6d">🎙️<br>Rooms</div><div>💬<br>Messages <span style="background:red;padding:0 5px;border-radius:10px">99+</span></div><div>👤<br>Me</div></div>
+<div id="listView">
+<div class="create" onclick="createFamily()">+ Apni Family Banao</div>
+<div id="famList"></div>
+</div>
+
+<div id="roomView">
+<div class="rhead"><div style="display:flex;justify-content:space-between"><div><b id="rName">Kanha Family</b><br><small id="rMeta">Family LV 1 • Room LV 1 • 8 Seat</small></div><button onclick="back()" style="background:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:bold">✕ Back</button></div>
+<p style="margin-top:8px;font-size:12px">Host Control: <button onclick="hostAction('mute')" style="padding:4px 8px;border-radius:12px;border:0">🔇 Mute</button> <button onclick="hostAction('kick')" style="padding:4px 8px;border-radius:12px;border:0">🚫 Kick</button> <button onclick="changeSeat()" style="padding:4px 8px;border-radius:12px;border:0">🪑 Seat +/-</button></p></div>
+<div class="seats" id="seats"></div>
+<div class="chat" id="chat"><p><b>System:</b> Welcome! Khaali seat pe dabake baitho.</p></div>
+<div class="bar"><input id="chatInput" placeholder="Say something..."><button onclick="showGift()" style="background:#ff4d6d;color:#fff">🎁 Gift</button><button onclick="showPrivate()" style="background:#7b2fff;color:#fff">💬 Private</button><button onclick="sendChat()" style="background:#111;color:#fff">Send</button></div>
+</div>
+
+<div id="box"><div id="boxBody"></div><br><button onclick="hideBox()" style="width:100%;padding:10px;border-radius:20px;border:0">Close</button></div>
+<div class="bottom"><div class="on">🏠<br>Home</div><div>👨‍👩‍👧<br>Family</div><div>🎙️<br>Rooms</div><div>💬<br>Messages</div><div>👤<br>Me</div></div>
+
 <script>
-let names=["Surya","","","Black Stone","ABHAY","","LÅuBa A...","","","","","","","","","","","","","Kauavo"];
-let coins=[20,0,0,20,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8];
-let gifts=[["💖","Sweet Heart",20],["🎁","Lucky Bag",200],["🏆","Glory Gala",100],["🌹","Rose",10],["👑","Crown",1000],["💎","Diamond",5000],["🚀","Rocket",500],["🍫","Chocolate",50]];
-let sel=0;
-function render(){
- document.getElementById('seats').innerHTML=names.map((n,i)=>{
-  let av=n?`<img src="https://i.pravatar.cc/100?img=${i+11}">`:"+";
-  return `<div class="seat" onclick="seat(${i+1},'${n}')"><div class="av">${av}</div><small>${i+1} ${n}</small><br><span>${coins[i]}</span></div>`;
- }).join('');
+let coin=0, dia=0, idLv=1, roomLv=1, seatCount=8, myGender=prompt("Tum Ladki ho ya Ladka? Ladki likho ya Ladka")||"Ladka";
+let fams=[
+{name:"Kanha Family",owner:"Kanha",members:120,lv:5,room:"Kanha Farmhouse",tag:"Families",img:"https://i.pravatar.cc/200?img=12"},
+{name:"Love Kush Family",owner:"Love Kush",members:85,lv:3,room:"Love Kush Room",tag:"Chat",members2:0,img:"https://i.pravatar.cc/200?img=32"},
+{name:"Radhe Family",owner:"Radhe",members:210,lv:7,room:"Prem Mandir",tag:"Music",img:"https://i.pravatar.cc/200?img=47"},
+{name:"India Family",owner:"Kashish",members:560,lv:10,room:"I ❤️ MY INDIA",tag:"Families",img:"https://i.pravatar.cc/200?img=5"},
+];
+let seats=[]; for(let i=0;i<20;i++) seats.push("");
+let gifts=[["🌹","Rose",10],["💖","Sweet Heart",20],["🍫","Chocolate",50],["🎁","Lucky Bag",200],["🏆","Glory Gala",100],["🚀","Rocket",500],["👑","Crown",1000],["💎","Diamond Gift",5000],["🚗","Car",50000],["🌌","Galaxy",500000]];
+let curFam=0, selGift=0, followed=false;
+function updateTop(){ document.getElementById('myCoin').innerText=coin; document.getElementById('myDia').innerText=dia; document.getElementById('myLv').innerText=idLv; document.getElementById('myVip').innerText=idLv>=5?1:0; }
+function renderFam(){
+ document.getElementById('famList').innerHTML=fams.map((f,i)=>`<div class="card" onclick="openRoom(${i})"><img src="${f.img}"><div style="flex:1"><h3>${f.name}</h3><p>Owner: ${f.owner} • Room: ${f.room}</p><span class="tag">${f.tag}</span> <span class="lv">Family LV ${f.lv}</span><br><small>👥 ${f.members} members • ${seatCount} Seat</small></div><button style="background:#ff4d6d;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:bold" onclick="event.stopPropagation();joinFam(${i})">Join</button></div>`).join('');
 }
-function seat(no,n){
- if(!n){ if(confirm("Seat "+no+" pe baithna hai?")){ names[no-1]="You"; coins[no-1]=0; render(); alert("Seat "+no+" pe baith gaye! 🎤"); } }
- else alert(n+" is seat pe hai");
+function createFamily(){
+ let n=prompt("Family ka naam likho:"); if(!n) return;
+ fams.unshift({name:n+" Family",owner:"You",members:1,lv:1,room:n+" Room",tag:"Families",img:"https://i.pravatar.cc/200?img=60"});
+ renderFam(); alert("Family ban gayi! 🎉 Ab log tumhari family me join karenge, LV badhega.");
 }
-function send(){ let v=document.getElementById('inp').value; if(!v) return; document.getElementById('chat').innerHTML+=`<p><b>You:</b> ${v}</p>`; document.getElementById('inp').value=''; }
-function showMenu(){ document.getElementById('menu').style.display='block'; }
-function hideMenu(){ document.getElementById('menu').style.display='none'; }
-function game(g){ hideMenu(); alert(g+" khul gaya! 🎉"); }
-function toggleMute(el){ alert("Muted, dobara dabao to unmute"); }
-function showGift(){ document.getElementById('giftList').innerHTML=gifts.map((g,i)=>`<div onclick="sel=${i}">${g[0]}<br><small>${g[1]}</small><br><b>${g[2]}</b></div>`).join(''); document.getElementById('gift').style.display='block'; }
-function hideGift(){ document.getElementById('gift').style.display='none'; }
-function doGift(){ hideGift(); document.getElementById('chat').innerHTML+=`<p><b>You:</b> Gift ${gifts[sel][0]} ${gifts[sel][1]} bheja</p>`; alert(gifts[sel][1]+" Gift bhej diya! 🎉"); }
-function showEmoji(){ document.getElementById('emoji').style.display='block'; }
-function hideEmoji(){ document.getElementById('emoji').style.display='none'; }
-function emo(e){ hideEmoji(); document.getElementById('chat').innerHTML+=`<p><b>You:</b> ${e}</p>`; }
-render();
-</script></body></html>
+function joinFam(i){ fams[i].members++; renderFam(); alert(fams[i].name+" me join ho gaye! Family LV "+fams[i].lv); }
+function openRoom(i){
+ curFam=i; document.getElementById('listView').style.display='none'; document.getElementById('homeTop').style.display='none'; document.getElementById('roomView').style.display='block';
+ document.getElementById('rName').innerText=fams[i].name+" • "+fams[i].room;
+ document.getElementById('rMeta').innerText="Family LV "+fams[i].lv+" • Room LV "+roomLv+" • "+seatCount+" Seat • Owner: "+fams[i].owner;
+ renderSeats(); window.scrollTo(0,0);
+}
+function back(){ document.getElementById('roomView').style.display='none'; document.getElementById('listView').style.display='block'; document.getElementById('homeTop').style.display='block'; }
+function renderSeats(){
+ let h=""; for(let i=0;i<seatCount;i++){ let n=seats[i]; let av=n?`<img src="https://i.pravatar.cc/100?img=${i+11}">`:"+"; h+=`<div class="seat" onclick="seatClick(${i})"><div class="av">${av}</div><small>${i+1} ${n||""}</small><br><span>${n?"ON":"Empty"}</span></div>`; }
+ document.getElementById('seats').innerHTML=h;
+}
+function seatClick(i){
+ if(seats[i]){ alert(seats[i]+" is seat pe hai"); return; }
+ let name=prompt("Apna naam likho (Real naam):"); if(!name) return;
+ seats[i]=name; renderSeats(); document.getElementById('chat').innerHTML+=`<p><b>${name}:</b> Seat ${i+1} pe baith gaya 🎤</p>`; alert("Seat "+(i+1)+" pe baith gaye! Ab baat karo 🎤");
+}
+function tab(el){ document.querySelectorAll('.tabs span').forEach(s=>s.classList.remove('on')); el.classList.add('on'); }
+function recharge(){
+ let amt=prompt("Kitne Rs ka recharge? 100 Rs = 3000 Coin\n100 likho to 3000 Coin milega:"); if(!amt) return;
+ let c=Math.floor(parseInt(amt)/100*3000); if(!c) return;
+ coin+=c; idLv++; updateTop(); alert(amt+" Rs Recharge ho gaya! 🪙 "+c+" Coin mile. ID LV ab "+idLv+" ho gaya, VIP badh gaya!");
+}
+function showGift(){
+ let g=gifts.map((x,i)=>`<div onclick="selGift=${i}">${x[0]}<br><small>${x[1]}</small><br><b>${x[2]}</b></div>`).join('');
+ document.getElementById('boxBody').innerHTML=`<b>🎁 Gift Bhejo - 10 se 5 Lakh tak</b><br><small>Coin: ${coin} | Ladki ko Diamond milega</small><div class="gifts">${g}</div><br><button onclick="sendGift()" style="width:100%;background:#ff4d6d;color:#fff;border:0;padding:12px;border-radius:20px;font-weight:bold">Send Gift</button>`;
+ document.getElementById('box').style.display='block';
+}
+function sendGift(){
+ let g=gifts[selGift];
+ if(coin<g[2]){ if(confirm("Coin kam hai! Recharge karna hai? 100 Rs = 3000 Coin")) recharge(); return; }
+ coin-=g[2]; dia+=Math.floor(g[2]/10); roomLv++; fams[curFam].lv++; updateTop();
+ document.getElementById('chat').innerHTML+=`<p><b>You:</b> Gift ${g[0]} ${g[1]} (${g[2]} Coin) bheja 🎉 Room LV ab ${roomLv}</p>`;
+ hideBox(); alert(g[1]+" Gift bhej diya! 🎉 Room LV "+roomLv+" aur Family LV badh gaya!");
+}
+function showPrivate(){
+ if(myGender.toLowerCase().includes("ladka")||myGender.toLowerCase().includes("boy")){
+  if(!followed){ if(confirm("Ladki se Private Chat ke liye pehle Follow karna hoga ya 50 Coin katega.\nFollow karna hai? Follow karo to FREE")){ followed=true; alert("Follow ho gaya! Ab Private Chat FREE hai ❤️"); } else { if(coin<50){ alert("Coin kam hai, pehle Recharge karo"); return; } coin-=50; updateTop(); alert("50 Coin kata. Private Chat khul gayi."); } }
+  else
