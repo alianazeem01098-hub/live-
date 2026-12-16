@@ -10,7 +10,7 @@
 <div id="homePage" style="display:none">
 <div class="card" style="background:linear-gradient(135deg,#FF2E63,#7B1FA2)"><div style="display:flex;gap:10px;align-items:center"><div class="photoBox" id="homePhoto" style="width:55px;height:55px">👤</div><div><b id="welcome">Hi!</b><br><span id="myID"></span><br>🪙 <b id="coinTxt">0</b> &nbsp; 💎 <b id="diaTxt">0</b> &nbsp; 💰 <b id="earnTxt">0 Rs</b></div></div></div>
 <div class="card"><h3 style="margin:0">✨ Trending Filter</h3><div class="filt"><div class="on" onclick="setF('Normal',this)">✨ Normal</div><div onclick="setF('Glow',this)">💡 Glow</div><div onclick="setF('Pink',this)">🌸 Pink</div><div onclick="setF('Golden',this)">👑 Golden</div><div onclick="setF('Cool',this)">❄️ Cool</div></div><p class="mut" id="filtTxt">Filter: Normal</p></div>
-<div class="card"><h3 style="margin:0">🔴 Live Room</h3><div class="grid" id="liveGrid"></div></div>
+<div class="card"><h3>🔴 Live Room</h3><div class="grid" id="liveGrid"></div></div>
 <div class="card"><h3>🎮 Gaming Zone</h3><div class="grid"><div class="box" onclick="spin()">🎡<br><b>Spin</b></div><div class="box" onclick="dice()">🎲<br><b>Dice</b></div><div class="box" onclick="quiz()">❓<br><b>Quiz</b></div><div class="box" onclick="daily()">🎁<br><b>Daily</b></div></div><p class="mut" id="gameTxt" style="text-align:center">Koi game dabao!</p></div>
 <div class="card"><h3>💰 Recharge - PAID</h3><div class="grid"><div class="box" onclick="pay(100,3000)">₹100<br>3000 Coin</div><div class="box" onclick="pay(500,16000)">₹500<br>16000 Coin</div></div><div id="payBox" style="display:none;background:#252532;padding:12px;border-radius:14px;margin-top:8px"><p id="payTxt"></p><p style="background:#111;padding:10px;border-radius:10px;text-align:center"><b>UPI: kanhalive@upi</b></p><input id="utr" placeholder="UTR likho"><button onclick="confirmPay()">✅ PAY HO GAYA</button></div></div>
 <div class="card"><h3>💎 Diamond Becho</h3><p class="mut">15000 Diamond = 100 Rs</p><button onclick="sell()">💎 Becho</button></div>
@@ -58,4 +58,4 @@ function sendMsg(){var v=document.getElementById('msg').value.trim(); if(!v)retu
 async function voiceOn(){try{mic=await navigator.mediaDevices.getUserMedia({audio:true}); document.getElementById('voiceTxt').innerText='🎤 Voice ON • Filter: '+curFilter; alert('Voice ON!');}catch(e){alert('Mic Allow karo');}}
 function voiceMute(){if(mic)mic.getAudioTracks().forEach(function(t){t.enabled=false}); document.getElementById('voiceTxt').innerText='🔇 Muted';}
 if(user){showHome();}
-</script></body></html<
+</script></body></html>
