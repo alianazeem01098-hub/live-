@@ -58,4 +58,4 @@ function sendMsg(){var v=document.getElementById('msg').value.trim(); if(!v)retu
 async function voiceOn(){try{mic=await navigator.mediaDevices.getUserMedia({audio:true}); document.getElementById('voiceTxt').innerText='🎤 Voice ON • Filter: '+curFilter; alert('Voice ON!');}catch(e){alert('Mic Allow karo');}}
 function voiceMute(){if(mic)mic.getAudioTracks().forEach(function(t){t.enabled=false}); document.getElementById('voiceTxt').innerText='🔇 Muted';}
 if(user){showHome();}
-</script></body></html>
+</script></body></html<
