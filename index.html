@@ -33,11 +33,11 @@ var tempPhoto='',mySeat=-1,totalGift=0,pending=null,mic=null,pkInterval=null,pkL
 try{var sb=JSON.parse(localStorage.getItem('ykm_bag')||'[]');if(sb.length)myBag=sb.filter(function(x){return x[0]==='F'})}catch(e){}
 try{activeFrame=localStorage.getItem('ykm_activeFrame')||null}catch(e){}
 var frames=[];
-frames.push({id:'F1',name:'DIAMOND EAGLE',price:500,img:'frame1.png'});
-frames.push({id:'F2',name:'ANGEL QUEEN',price:1000,img:'frame2.png'});
-frames.push({id:'F3',name:'PINK PRINCESS',price:1500,img:'frame3.png'});
-frames.push({id:'F4',name:'BLACK COBRA KING',price:2000,img:'frame4.png'});
-frames.push({id:'F5',name:'SILVER QUEEN',price:2500,img:'frame5.png'});
+frames.push({id:'F1',name:'DIAMOND EAGLE',price:500,img:'Firefly%20(1).png'});
+frames.push({id:'F2',name:'ANGEL QUEEN',price:1000,img:'Firefly%20(2).png'});
+frames.push({id:'F3',name:'PINK PRINCESS',price:1500,img:'Firefly%20(3).png'});
+frames.push({id:'F4',name:'BLACK COBRA KING',price:2000,img:'Firefly%20(4).png'});
+frames.push({id:'F5',name:'SILVER QUEEN',price:2500,img:'Firefly%20(5).png'});
 function framePreviewHTML(f,dpInner,small){
 if(small) return '<img src="'+f.img+'" class="frameThumb">';
 var dp = dpInner||'👤';
